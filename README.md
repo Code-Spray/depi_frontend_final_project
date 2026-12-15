@@ -1,16 +1,38 @@
-# React + Vite
+# سَفَر | وكالة السفر
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+مشروع MERN لواجهة وكالة سفر عربية RTL وواجهة API مبنية بـ Express وMongoDB.
 
-Currently, two official plugins are available:
+## المتطلبات
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 أو أحدث.
+- اتصال إنترنت في أول تثبيت لتنزيل محرك MongoDB المحلي؛ لا تحتاج إلى تثبيت خدمة MongoDB منفصلة على Windows.
 
-## React Compiler
+## تثبيت المشروع وتشغيله
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+نفّذ الأوامر من مجلد المشروع الرئيسي الذي يحتوي `package.json` و`backend` و`src`:
 
-## Expanding the Oxlint configuration
+```powershell
+npm install
+npm run dev:all
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`npm install` يثبّت اعتماديات الواجهة والـ Backend ومحرك MongoDB المحلي. أول مرة ينزّل محرك MongoDB 4.4.31 لويندوز (نحو 278 ميجابايت)، وقد يستغرق ذلك حسب سرعة الإنترنت. `npm run dev:all` يشغّل القاعدة محلياً ويحفظ بياناتها في `backend/data/mongodb`، ثم يبدأ الـ API ويضيف الأمثلة تلقائياً.
+
+ملف `.env` الجاهز يضبط اتصال الواجهة على `http://127.0.0.1:5000/api`. ملف `backend/.env` يحتوي إعداد MongoDB ومفتاح JWT محلياً. إذا أعدت تنزيل ملفات المشروع فقط ولم يكن `.env` موجوداً، انسخ `.env.example` إلى `.env`، وانسخ `backend/.env.example` إلى `backend/.env` ثم استبدل `JWT_SECRET` بقيمة خاصة. أعد تشغيل Vite بعد تعديل `.env`. لا تضع أسراراً في متغيرات `VITE_`.
+
+واجهة API تبدأ افتراضياً على `http://127.0.0.1:5000/api`، وفحص الصحة على `/api/health`.
+
+في وضع التطوير، يضيف الـ API تلقائياً أربع رحلات وأربعة فنادق ومراجعتين موسومتين بوضوح كأمثلة عند اتصاله بقاعدة فارغة من أمثلة المشروع. يمكنك تشغيل `npm run seed-demo` يدوياً أيضاً. الأسعار تجريبية وليست عروضاً حية؛ عدّلها قبل النشر. صور المعرض والرحلات تأتي من Unsplash عبر الإنترنت وتحتاج اتصالاً بالإنترنت.
+
+لإنشاء مدير، أضف `ADMIN_NAME` و`ADMIN_EMAIL` و`ADMIN_PASSWORD` مؤقتاً إلى `backend/.env` ثم شغّل `npm run create-admin` من المجلد الرئيسي. كلمة المرور لا تقل عن 12 حرفاً. تسجيل العملاء العام لا يقبل دور المدير.
+
+## الصفحات والقيود الحالية
+
+- الرحلات والحجز والتقييمات والمصادقة مربوطة بالـ API.
+- الإدارة تشمل إدارة الرحلات والفنادق والحجوزات والتقييمات.
+- لا توجد خدمة Backend لعرض قائمة حجوزات العميل، لذلك `/my-trips` يشرح هذا القيد.
+- لا توجد نقطة تواصل أو رفع صور. صفحة التواصل تحتاج بيانات الشركة، والمعرض يعرض صوراً من Unsplash.
+- منع حجز الرحلات المخفية مطبق في الخادم، مع إخفاء زر الحجز في الواجهة.
+
+راجع [APIReadMe.md](./APIReadMe.md) لتفاصيل نقاط النهاية والحقول والاستجابات.
+
