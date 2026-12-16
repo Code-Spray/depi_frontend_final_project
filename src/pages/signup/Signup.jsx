@@ -37,7 +37,6 @@ export default function Signup() {
 
 	return (
 		<main className="container page-space narrow">
-			<span className="eyebrow">أهلاً بك في سَفَر</span>
 			<h1>
 				أنشئ حسابك <em>للمتابعة</em>
 			</h1>

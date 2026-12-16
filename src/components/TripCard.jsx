@@ -20,13 +20,15 @@ export default function TripCard({ trip, index = 0 }) {
 						</span>
 						{trip.isDemo && <span className="demo-tag">مثال توضيحي</span>}
 						<button
+							type="button"
 							className={`heart ${liked ? "active" : ""}`}
+							aria-label={liked ? "إزالة من المفضلة" : "إضافة إلى المفضلة"}
 							onClick={(e) => {
 								e.preventDefault();
 								setLiked(!liked);
 							}}
 						>
-							<i className="bi bi-heart" />
+							<i className={`bi ${liked ? "bi-heart-fill" : "bi-heart"}`} />
 						</button>
 					</div>
 

@@ -81,7 +81,24 @@ h2 em {
 .page-space h1 {
 	font-size: 46px;
 	color: var(--ink);
-	margin: 10px 0;
+	margin: 10px 0 18px;
+	position: relative;
+}
+
+.page-space h1::after {
+	content: "";
+	display: block;
+	width: 76px;
+	height: 3px;
+	margin-top: 14px;
+	border-radius: 999px;
+	background: linear-gradient(270deg, #8aa13d, #d7eb8b 75%, transparent);
+}
+
+.page-space.text-center h1::after {
+	margin-inline: auto;
+	width: 110px;
+	background: linear-gradient(90deg, transparent, #8aa13d 50%, transparent);
 }
 
 .narrow {

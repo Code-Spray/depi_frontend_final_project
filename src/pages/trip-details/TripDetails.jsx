@@ -88,7 +88,6 @@ export default function TripDetails() {
 
 			<div className="row mt-5 g-5">
 				<div className="col-lg-8">
-					<span className="eyebrow">{trip.destination}</span>
 					<h1>{trip.title}</h1>
 					<p className="text-muted">{trip.description}</p>
 

@@ -35,7 +35,6 @@ export default function Login() {
 
 	return (
 		<main className="container page-space narrow">
-			<span className="eyebrow">أهلاً بك في سَفَر</span>
 			<h1>
 				سجّل الدخول <em>للمتابعة</em>
 			</h1>

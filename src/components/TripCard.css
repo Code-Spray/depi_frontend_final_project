@@ -53,10 +53,16 @@
 	border-radius: 50%;
 	width: 36px;
 	height: 36px;
+	display: grid;
+	place-items: center;
+	transition:
+		transform 0.18s ease,
+		color 0.18s ease;
 }
 
 .heart.active {
 	color: #bd4c48;
+	transform: scale(1.08);
 }
 
 .trip-info {

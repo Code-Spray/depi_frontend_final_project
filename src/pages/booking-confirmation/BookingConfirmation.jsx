@@ -39,7 +39,6 @@ export default function BookingConfirmation() {
 			<div className="success-icon">
 				<i className="bi bi-check2" />
 			</div>
-			<span className="eyebrow">تأكيد الحجز</span>
 			<h1>
 				تفاصيل <em>طلبك</em>
 			</h1>

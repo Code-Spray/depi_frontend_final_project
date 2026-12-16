@@ -57,7 +57,6 @@ export default function Booking() {
 
 	return (
 		<main className="container page-space narrow">
-			<span className="eyebrow">خطوة أخيرة</span>
 			<h1>
 				احجز <em>رحلتك</em>
 			</h1>

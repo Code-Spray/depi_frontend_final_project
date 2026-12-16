@@ -40,7 +40,6 @@ export default function Trips() {
 
 	return (
 		<main className="container page-space">
-			<span className="eyebrow">كل التجارب</span>
 			<h1>
 				اختر وجهتك <em>القادمة</em>
 			</h1>
