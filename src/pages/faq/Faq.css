@@ -1,0 +1,4 @@
+.accordion-button:not(.collapsed) {
+	background: #f1f3e8;
+	color: var(--ink);
+}

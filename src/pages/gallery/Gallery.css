@@ -1,0 +1,54 @@
+.gallery-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 18px;
+	margin-top: 32px;
+}
+
+.gallery-card {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 14px;
+	background: #f5f4ef;
+	position: relative;
+	min-height: 210px;
+}
+
+.gallery-card img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	min-height: 210px;
+	object-fit: cover;
+	transition: transform 0.35s;
+}
+
+.gallery-card:hover img {
+	transform: scale(1.04);
+}
+
+.gallery-card figcaption {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 35px 16px 14px;
+	background: linear-gradient(transparent, #0009);
+	color: white;
+	font-size: 18px;
+}
+
+@media (max-width: 900px) {
+	.gallery-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 480px) {
+	.gallery-grid {
+		gap: 10px;
+	}
+
+	.gallery-card,
+	.gallery-card img {
+		min-height: 155px;
+	}
+}

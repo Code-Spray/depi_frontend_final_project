@@ -1,0 +1,62 @@
+.detail-hero {
+	width: 100%;
+	height: min(52vw, 490px);
+	object-fit: cover;
+	border-radius: 18px;
+}
+
+.booking-card {
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	padding: 25px;
+	box-shadow: 0 10px 35px #1d332410;
+}
+
+.booking-card h2 {
+	color: var(--green);
+	margin: 6px 0 20px;
+}
+
+.booking-card p {
+	color: #788078;
+}
+
+.day-row {
+	display: flex;
+	gap: 25px;
+	padding: 20px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.day-row > b {
+	min-width: 78px;
+	color: #789038;
+}
+
+.day-row small {
+	display: block;
+	color: #81867f;
+	margin-top: 5px;
+}
+
+.review-row {
+	padding: 17px 0;
+	border-bottom: 1px solid var(--line);
+	color: #bb9949;
+}
+
+.review-row b {
+	color: #344b40;
+	margin-right: 10px;
+}
+
+.review-row p {
+	color: #666;
+	margin: 7px 0;
+}
+
+@media (max-width: 767px) {
+	.detail-hero {
+		height: 280px;
+	}
+}

@@ -1,11 +1,37 @@
 import React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TripCard from "../../components/TripCard";
-import { useTrips } from "../../hooks/useTrips";
+import { tripsService } from "../../services/trips";
 
 export default function Trips() {
-	const { trips, loading, error, retry } = useTrips();
+	const [trips, setTrips] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState("");
 	const [page, setPage] = useState(1);
+
+	const loadTrips = () => {
+		setLoading(true);
+		setError("");
+
+		tripsService
+			.list()
+			.then((res) => {
+				const list = Array.isArray(res)
+					? res
+					: res.trips || res.data?.trips || res.data || [];
+				setTrips(list);
+			})
+			.catch((err) => {
+				setError(err.message);
+			})
+			.finally(() => {
+				setLoading(false);
+			});
+	};
+
+	useEffect(() => {
+		loadTrips();
+	}, []);
 
 	const perPage = 6;
 	const visibleTrips = trips.filter((item) => item.isVisible !== false);
@@ -25,7 +51,7 @@ export default function Trips() {
 			) : error ? (
 				<div className="alert alert-warning">
 					{error}{" "}
-					<button onClick={retry} className="btn btn-sm btn-dark ms-3">
+					<button onClick={loadTrips} className="btn btn-sm btn-dark ms-3">
 						إعادة المحاولة
 					</button>
 				</div>

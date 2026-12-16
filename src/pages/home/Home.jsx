@@ -1,8 +1,10 @@
 import React from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import TripCard from "../../components/TripCard";
-import { useTrips } from "../../hooks/useTrips";
+import { tripsService } from "../../services/trips";
 import { getImageUrl, photos } from "../../utils/images";
+import "./Home.css";
 
 const featuredDestinations = [
 	"الأقصر وأسوان",
@@ -12,7 +14,34 @@ const featuredDestinations = [
 ];
 
 export default function Home() {
-	const { trips, loading, error, retry } = useTrips();
+	const [trips, setTrips] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState("");
+
+	const loadTrips = () => {
+		setLoading(true);
+		setError("");
+
+		tripsService
+			.list()
+			.then((res) => {
+				const list = Array.isArray(res)
+					? res
+					: res.trips || res.data?.trips || res.data || [];
+				setTrips(list);
+			})
+			.catch((err) => {
+				setError(err.message);
+			})
+			.finally(() => {
+				setLoading(false);
+			});
+	};
+
+	useEffect(() => {
+		loadTrips();
+	}, []);
+
 	const cards = trips.filter((t) => t.isVisible !== false).slice(0, 3);
 
 	return (
@@ -75,7 +104,7 @@ export default function Home() {
 				) : error ? (
 					<div className="alert alert-warning">
 						{error}
-						<button onClick={retry} className="btn btn-sm btn-dark ms-3">
+						<button onClick={loadTrips} className="btn btn-sm btn-dark ms-3">
 							إعادة المحاولة
 						</button>
 					</div>

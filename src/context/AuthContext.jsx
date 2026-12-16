@@ -1,15 +1,19 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { authService } from "../services/auth";
+
 const Ctx = createContext(null);
+
+function getSavedUser() {
+	try {
+		return JSON.parse(localStorage.getItem("safar_user"));
+	} catch {
+		return null;
+	}
+}
+
 export function AuthProvider({ children }) {
-	const [user, setUser] = useState(() => {
-		try {
-			return JSON.parse(localStorage.getItem("safar_user"));
-		} catch {
-			return null;
-		}
-	});
-	const [token, setToken] = useState(() => localStorage.getItem("safar_token"));
+	const [user, setUser] = useState(getSavedUser());
+	const [token, setToken] = useState(localStorage.getItem("safar_token"));
 	const logout = () => {
 		localStorage.removeItem("safar_token");
 		localStorage.removeItem("safar_user");

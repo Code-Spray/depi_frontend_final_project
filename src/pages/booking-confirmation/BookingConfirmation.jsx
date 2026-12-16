@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { bookingsService } from "../../services/bookings";
 import { useAuth } from "../../context/AuthContext";
+import "./BookingConfirmation.css";
 
 export default function BookingConfirmation() {
 	const { id } = useParams();

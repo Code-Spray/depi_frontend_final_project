@@ -1,8 +1,11 @@
 import React from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getImageUrl, photos } from "../utils/images";
+import "./TripCard.css";
 
 export default function TripCard({ trip, index = 0 }) {
+	const [liked, setLiked] = useState(false);
 	const tripId = trip._id || trip.id;
 	const fallbackImage = getImageUrl(photos[index % photos.length]);
 
@@ -17,10 +20,10 @@ export default function TripCard({ trip, index = 0 }) {
 						</span>
 						{trip.isDemo && <span className="demo-tag">مثال توضيحي</span>}
 						<button
-							className="heart"
+							className={`heart ${liked ? "active" : ""}`}
 							onClick={(e) => {
 								e.preventDefault();
-								e.currentTarget.classList.toggle("active");
+								setLiked(!liked);
 							}}
 						>
 							<i className="bi bi-heart" />

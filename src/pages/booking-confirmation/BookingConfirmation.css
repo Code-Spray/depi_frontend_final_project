@@ -1,0 +1,11 @@
+.success-icon {
+	width: 64px;
+	height: 64px;
+	background: #eaf2d4;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	color: #64802d;
+	font-size: 30px;
+	margin: 15px auto 25px;
+}

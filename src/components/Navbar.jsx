@@ -1,15 +1,28 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import "./Navbar.css";
 
 export default function Navbar() {
 	const { user, isAuthenticated, isAdmin, logout } = useAuth();
 	const [open, setOpen] = useState(false);
 	const location = useLocation();
+	const navigate = useNavigate();
 
 	useEffect(() => {
 		setOpen(false);
 	}, [location.pathname]);
+
+	const handleLogout = () => {
+		setOpen(false);
+		logout();
+		navigate("/login");
+	};
+
+	const isLinkActive = (path) => {
+		if (path === "/admin") return location.pathname === "/admin";
+		return location.pathname.startsWith(path);
+	};
 
 	return (
 		<>
@@ -25,7 +38,7 @@ export default function Navbar() {
 						<i className="bi bi-list" />
 					</button>
 
-					<Link className="brand" to="/">
+					<Link className="brand" to={isAdmin ? "/admin" : "/"}>
 						<span className="brand-mark">س</span> سَفَر
 						<span className="brand-dot">.</span>
 					</Link>
@@ -42,7 +55,11 @@ export default function Navbar() {
 
 			<aside className={`site-sidebar ${open ? "open" : ""}`} aria-hidden={!open}>
 				<div className="sidebar-header">
-					<Link className="brand" to="/" onClick={() => setOpen(false)}>
+					<Link
+						className="brand"
+						to={isAdmin ? "/admin" : "/"}
+						onClick={() => setOpen(false)}
+					>
 						<span className="brand-mark">س</span> سَفَر
 						<span className="brand-dot">.</span>
 					</Link>
@@ -56,58 +73,113 @@ export default function Navbar() {
 					</button>
 				</div>
 
-				<nav className="sidebar-links">
-					<Link to="/trips" className="sidebar-link">
-						<i className="bi bi-compass" /> الرحلات
-					</Link>
-					<Link to="/about" className="sidebar-link">
-						<i className="bi bi-info-circle" /> من نحن
-					</Link>
-					<Link to="/gallery" className="sidebar-link">
-						<i className="bi bi-images" /> المعرض
-					</Link>
-					<Link to="/contact" className="sidebar-link">
-						<i className="bi bi-envelope" /> تواصل معنا
-					</Link>
-					<Link to="/faq" className="sidebar-link">
-						<i className="bi bi-question-circle" /> الأسئلة الشائعة
-					</Link>
-				</nav>
+				{isAdmin ? (
+					<nav className="sidebar-links">
+						<Link
+							to="/admin"
+							className={`sidebar-link ${isLinkActive("/admin") ? "active" : ""}`}
+						>
+							<i className="bi bi-speedometer2" /> نظرة عامة
+						</Link>
+						<Link
+							to="/admin/bookings"
+							className={`sidebar-link ${isLinkActive("/admin/bookings") ? "active" : ""}`}
+						>
+							<i className="bi bi-calendar-check" /> إدارة الحجوزات
+						</Link>
+						<Link
+							to="/admin/trips"
+							className={`sidebar-link ${isLinkActive("/admin/trips") ? "active" : ""}`}
+						>
+							<i className="bi bi-compass" /> إدارة الرحلات
+						</Link>
+						<Link
+							to="/admin/hotels"
+							className={`sidebar-link ${isLinkActive("/admin/hotels") ? "active" : ""}`}
+						>
+							<i className="bi bi-building" /> إدارة الفنادق
+						</Link>
+						<Link
+							to="/admin/reviews"
+							className={`sidebar-link ${isLinkActive("/admin/reviews") ? "active" : ""}`}
+						>
+							<i className="bi bi-star" /> إدارة التقييمات
+						</Link>
+					</nav>
+				) : (
+					<nav className="sidebar-links">
+						<Link
+							to="/trips"
+							className={`sidebar-link ${isLinkActive("/trips") ? "active" : ""}`}
+						>
+							<i className="bi bi-compass" /> الرحلات
+						</Link>
+						<Link
+							to="/about"
+							className={`sidebar-link ${isLinkActive("/about") ? "active" : ""}`}
+						>
+							<i className="bi bi-info-circle" /> من نحن
+						</Link>
+						<Link
+							to="/gallery"
+							className={`sidebar-link ${isLinkActive("/gallery") ? "active" : ""}`}
+						>
+							<i className="bi bi-images" /> المعرض
+						</Link>
+						<Link
+							to="/contact"
+							className={`sidebar-link ${isLinkActive("/contact") ? "active" : ""}`}
+						>
+							<i className="bi bi-envelope" /> تواصل معنا
+						</Link>
+						<Link
+							to="/faq"
+							className={`sidebar-link ${isLinkActive("/faq") ? "active" : ""}`}
+						>
+							<i className="bi bi-question-circle" /> الأسئلة الشائعة
+						</Link>
+					</nav>
+				)}
 
 				<div className="sidebar-footer">
 					{isAuthenticated ? (
 						<>
-							<Link
-								to="/profile"
-								className="sidebar-user"
-							>
+							<Link to="/profile" className="sidebar-user">
 								<i className="bi bi-person-circle" />
-								<span>أهلاً، {user?.fullName || user?.nickname || user?.name || user?.username || "بك"}</span>
+								<span>
+									أهلاً،{" "}
+									{user?.fullName ||
+										user?.nickname ||
+										user?.name ||
+										user?.username ||
+										"بك"}
+								</span>
 							</Link>
-							<Link to="/my-trips" className="btn btn-outline-dark btn-sm w-100">
-								رحلاتي
-							</Link>
-							{isAdmin && (
-								<Link to="/admin" className="btn btn-outline-primary btn-sm w-100">
-									الإدارة
+
+							{isAdmin ? (
+								<Link to="/" className="btn btn-outline-dark btn-sm w-100">
+									عرض الموقع
+								</Link>
+							) : (
+								<Link
+									to="/my-trips"
+									className="btn btn-outline-dark btn-sm w-100"
+								>
+									رحلاتي
 								</Link>
 							)}
+
 							<button
+								type="button"
 								className="btn btn-link btn-sm text-danger w-100"
-								onClick={() => {
-									setOpen(false);
-									logout();
-								}}
+								onClick={handleLogout}
 							>
 								خروج
 							</button>
 						</>
 					) : (
 						<>
-							<Link
-								to="/login"
-								className="btn btn-outline-dark w-100"
-							>
+							<Link to="/login" className="btn btn-outline-dark w-100">
 								دخول
 							</Link>
 							<Link

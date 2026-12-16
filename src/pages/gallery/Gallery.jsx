@@ -1,6 +1,7 @@
 import React from "react";
 import PageHeader from "../../components/PageHeader";
 import { getImageUrl } from "../../utils/images";
+import "./Gallery.css";
 
 const galleryItems = [
 	["الأقصر وأسوان", "photo-1568322445389-f64ac2515020"],

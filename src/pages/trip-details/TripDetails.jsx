@@ -5,6 +5,7 @@ import ReviewForm from "../../components/ReviewForm";
 import { tripsService } from "../../services/trips";
 import { reviewsService } from "../../services/reviews";
 import { getImageUrl, photos } from "../../utils/images";
+import "./TripDetails.css";
 
 export default function TripDetails() {
 	const { id } = useParams();

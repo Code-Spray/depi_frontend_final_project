@@ -1,0 +1,82 @@
+.profile-client-card {
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 28px;
+	background: #fff;
+	box-shadow: 0 10px 35px #1d332410;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	gap: 28px;
+	margin-top: 25px;
+}
+
+.profile-avatar-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.profile-avatar {
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid var(--lime);
+	background: #eaf2d4;
+}
+
+.profile-role-badge {
+	background: #eaf2d4;
+	color: var(--ink);
+	font-size: 12px;
+	font-weight: 600;
+	padding: 4px 12px;
+	border-radius: 20px;
+}
+
+.profile-details {
+	flex: 1;
+	display: grid;
+	gap: 14px;
+	min-width: 0;
+}
+
+.profile-detail-row {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--line);
+}
+
+.profile-detail-row:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.profile-detail-label {
+	font-size: 12px;
+	color: var(--muted);
+}
+
+.profile-detail-value {
+	font-size: 16px;
+	color: var(--ink);
+	word-break: break-word;
+}
+
+@media (max-width: 576px) {
+	.profile-client-card {
+		flex-direction: column;
+		text-align: center;
+		padding: 22px;
+	}
+
+	.profile-details {
+		width: 100%;
+	}
+}
