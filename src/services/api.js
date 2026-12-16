@@ -4,7 +4,7 @@ export async function request(path, { method='GET', body, auth=false }={}) {
   const token = localStorage.getItem('safar_token');
   let response;
   try {
-    response = await fetch(`${base}${path}`, { method, headers:{...(body ? {'Content-Type':'application/json'} : {}), ...(auth && token ? {Authorization:`Bearer ${token}`} : {})}, ...(body ? {body:JSON.stringify(body)} : {}) });
+    response = await fetch(`${base}${path}`, { method, headers:{"ngrok-skip-browser-warning":"true", ...(body ? {'Content-Type':'application/json'} : {}), ...(auth && token ? {Authorization:`Bearer ${token}`} : {})}, ...(body ? {body:JSON.stringify(body)} : {}) });
   } catch {
     throw new Error(`تعذر الاتصال بالخادم على ${base}. شغّل npm run dev:all واترك الطرفية مفتوحة. أول تشغيل قد يحتاج تنزيل قاعدة البيانات المحلية.`);
   }

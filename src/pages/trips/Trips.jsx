@@ -1,0 +1,57 @@
+import React from "react";
+import { useState } from "react";
+import TripCard from "../../components/TripCard";
+import { useTrips } from "../../hooks/useTrips";
+
+export default function Trips() {
+	const { trips, loading, error, retry } = useTrips();
+	const [page, setPage] = useState(1);
+
+	const perPage = 6;
+	const visibleTrips = trips.filter((item) => item.isVisible !== false);
+	const totalPages = Math.ceil(visibleTrips.length / perPage);
+	const shownTrips = visibleTrips.slice((page - 1) * perPage, page * perPage);
+
+	return (
+		<main className="container page-space">
+			<span className="eyebrow">كل التجارب</span>
+			<h1>
+				اختر وجهتك <em>القادمة</em>
+			</h1>
+			<p className="text-muted">رحلات صُممت لتصنع ذكريات تدوم.</p>
+
+			{loading ? (
+				<p>جارٍ تحميل الرحلات…</p>
+			) : error ? (
+				<div className="alert alert-warning">
+					{error}{" "}
+					<button onClick={retry} className="btn btn-sm btn-dark ms-3">
+						إعادة المحاولة
+					</button>
+				</div>
+			) : !visibleTrips.length ? (
+				<div className="empty-state">لا توجد رحلات متاحة حالياً.</div>
+			) : (
+				<>
+					<div className="row g-4 mt-2">
+						{shownTrips.map((trip, i) => (
+							<TripCard key={trip._id || trip.id} trip={trip} index={i} />
+						))}
+					</div>
+
+					<div className="d-flex justify-content-center gap-2 mt-5">
+						{Array.from({ length: totalPages }, (_, i) => (
+							<button
+								key={i}
+								className={`page-btn ${page === i + 1 ? "selected" : ""}`}
+								onClick={() => setPage(i + 1)}
+							>
+								{i + 1}
+							</button>
+						))}
+					</div>
+				</>
+			)}
+		</main>
+	);
+}
