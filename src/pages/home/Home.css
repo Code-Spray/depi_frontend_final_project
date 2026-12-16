@@ -365,11 +365,6 @@
 	background: var(--green);
 	color: white;
 	padding: 55px 7%;
-	background-image: radial-gradient(
-		ellipse at 90% 0%,
-		#426b4d 0%,
-		transparent 45%
-	);
 }
 
 .cta h2 {
@@ -384,7 +379,7 @@
 	height: 3px;
 	margin-top: 14px;
 	border-radius: 999px;
-	background: linear-gradient(270deg, var(--lime), transparent);
+	background: var(--lime);
 }
 
 .cta p {

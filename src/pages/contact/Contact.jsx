@@ -6,20 +6,20 @@ const contactMethods = [
 	{
 		icon: "bi-telephone-fill",
 		label: "الهاتف",
-		value: "+20 100 123 4567",
-		href: "tel:+201001234567",
+		value: "+20 100 465 4259",
+		href: "tel:+201004654259",
 	},
 	{
 		icon: "bi-whatsapp",
 		label: "واتساب",
-		value: "+20 100 123 4567",
-		href: "https://wa.me/201001234567",
+		value: "+20 100 465 4259",
+		href: "https://wa.me/201004654259",
 	},
 	{
 		icon: "bi-envelope-fill",
 		label: "البريد الإلكتروني",
-		value: "hello@safar-travel.eg",
-		href: "mailto:hello@safar-travel.eg",
+		value: "marwanamr222333@gmail.com",
+		href: "mailto:marwanamr222333@gmail.com",
 	},
 ];
 
