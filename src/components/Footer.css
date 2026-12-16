@@ -1,13 +1,34 @@
 .footer {
-	padding: 45px 0;
-	background: #193c34;
-	color: white;
+	padding: 48px 0;
+	background: var(--color-ink);
+	color: #ffffff;
 }
 
-.footer a {
-	color: #e1e8df;
+.footer-tagline,
+.footer-copy {
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 14px;
+}
+
+.footer-links a {
+	color: rgba(255, 255, 255, 0.9);
+	padding: 8px 6px;
+	min-height: 44px;
+	display: inline-flex;
+	align-items: center;
+	font-size: 15px;
+	transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+	color: var(--color-accent);
+	text-decoration: underline;
 }
 
 .footer .brand {
-	color: white;
+	color: #ffffff;
+}
+
+.footer :focus-visible {
+	outline-color: var(--color-accent);
 }

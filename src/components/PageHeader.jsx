@@ -5,7 +5,7 @@ export default function PageHeader({
 	children,
 }) {
 	return (
-		<main className={`container page-space ${className}`.trim()}>
+		<main id="main-content" className={`container page-space ${className}`.trim()}>
 			<h1>{title}</h1>
 			{children}
 		</main>

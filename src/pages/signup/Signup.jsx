@@ -1,5 +1,4 @@
-import React from "react";
-import { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
@@ -7,6 +6,7 @@ export default function Signup() {
 	const { login } = useAuth();
 	const navigate = useNavigate();
 	const location = useLocation();
+	const errorRef = useRef(null);
 
 	const [nickname, setNickname] = useState("");
 	const [username, setUsername] = useState("");
@@ -30,71 +30,96 @@ export default function Signup() {
 			navigate(destination);
 		} catch (err) {
 			setError(err.message);
+			requestAnimationFrame(() => errorRef.current?.focus());
 		} finally {
 			setBusy(false);
 		}
 	};
 
 	return (
-		<main className="container page-space narrow">
+		<main id="main-content" className="container page-space narrow">
 			<h1>
 				أنشئ حسابك <em>للمتابعة</em>
 			</h1>
 
 			<form className="form-card" onSubmit={handleSubmit}>
-				{error && <div className="alert alert-danger">{error}</div>}
+				{error && (
+					<div ref={errorRef} className="alert alert-danger mb-0" role="alert" tabIndex={-1}>
+						{error}
+					</div>
+				)}
 
-				<label className="form-label">
-					الاسم المستعار (Nickname)
+				<div>
+					<label htmlFor="signup-nickname" className="form-label mb-1 fw-semibold">
+						الاسم المعروض
+					</label>
 					<input
+						id="signup-nickname"
 						type="text"
-						className="form-control mt-2"
+						className="form-control mt-1"
+						autoComplete="name"
 						value={nickname}
 						onChange={(e) => setNickname(e.target.value)}
 						required
 					/>
-				</label>
+				</div>
 
-				<label className="form-label">
-					اسم المستخدم (Username)
+				<div>
+					<label htmlFor="signup-username" className="form-label mb-1 fw-semibold">
+						اسم المستخدم
+					</label>
 					<input
+						id="signup-username"
 						type="text"
-						className="form-control mt-2"
+						className="form-control mt-1"
+						autoComplete="username"
 						value={username}
 						onChange={(e) => setUsername(e.target.value)}
 						required
 					/>
-				</label>
+				</div>
 
-				<label className="form-label">
-					البريد الإلكتروني
+				<div>
+					<label htmlFor="signup-email" className="form-label mb-1 fw-semibold">
+						البريد الإلكتروني
+					</label>
 					<input
+						id="signup-email"
 						type="email"
-						className="form-control mt-2"
+						className="form-control mt-1"
+						autoComplete="email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						required
 					/>
-				</label>
+				</div>
 
-				<label className="form-label">
-					كلمة المرور
+				<div>
+					<label htmlFor="signup-password" className="form-label mb-1 fw-semibold">
+						كلمة المرور
+					</label>
 					<input
+						id="signup-password"
 						type="password"
-						className="form-control mt-2"
+						className="form-control mt-1"
+						autoComplete="new-password"
+						aria-describedby="signup-password-help"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						required
-						minLength="8"
+						minLength={8}
 					/>
-				</label>
+					<div id="signup-password-help" className="form-text text-muted">
+						يجب أن تتكون من 8 أحرف على الأقل.
+					</div>
+				</div>
 
-				<button className="btn btn-primary rounded-pill w-100" disabled={busy}>
+				<button type="submit" className="btn btn-primary rounded-pill w-100" disabled={busy}>
 					{busy ? "جارٍ المعالجة…" : "إنشاء الحساب"}
 				</button>
 
-				<div className="text-center mt-3">
-					لديك حساب؟ <Link to="/login">سجّل الدخول</Link>
+				<div className="text-center mt-2">
+					لديك حساب؟ <Link to="/login" className="fw-semibold text-decoration-underline">سجّل الدخول</Link>
 				</div>
 			</form>
 		</main>

@@ -5,21 +5,25 @@ import "./Footer.css";
 export default function Footer() {
 	return (
 		<footer className="footer">
-			<div className="container d-flex flex-wrap justify-content-between gap-3">
+			<div className="container d-flex flex-wrap justify-content-between align-items-center gap-4">
 				<div>
 					<Link className="brand text-white" to="/">
 						سَفَر<span className="brand-dot">.</span>
 					</Link>
-					<p className="mt-3 text-white-50">نصنع لك ذكريات تدوم.</p>
+					<p className="footer-tagline mb-0 mt-2">
+						رحلات منظمة بتفاصيل واضحة، من الحجز وحتى العودة.
+					</p>
 				</div>
 
-				<div className="d-flex gap-4 align-items-center">
+				<nav className="footer-links d-flex flex-wrap gap-3 align-items-center" aria-label="روابط التذييل">
+					<Link to="/trips">الرحلات</Link>
 					<Link to="/about">عن سَفَر</Link>
+					<Link to="/gallery">المعرض</Link>
 					<Link to="/contact">تواصل</Link>
 					<Link to="/faq">الأسئلة الشائعة</Link>
-				</div>
+				</nav>
 
-				<span className="text-white-50">© ٢٠٢٦ سَفَر للسياحة</span>
+				<span className="footer-copy">© ٢٠٢٦ سَفَر للسياحة</span>
 			</div>
 		</footer>
 	);
