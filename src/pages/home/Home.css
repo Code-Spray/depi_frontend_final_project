@@ -337,21 +337,32 @@
 
 .review-meta {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
-	gap: 10px;
+	gap: 8px 12px;
 	font-size: 13px;
 	border-top: 1px solid #efede4;
 	padding-top: 12px;
+}
+
+.review-author {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px;
+	min-width: 0;
 }
 
 .review-meta b {
 	color: var(--ink);
 }
 
-.review-meta a {
+.review-meta a,
+.review-trip-link {
 	color: #5c7566;
 	text-decoration: none;
+	white-space: nowrap;
 }
 
 .review-meta a:hover {
@@ -390,10 +401,30 @@
 	color: var(--lime);
 }
 
+@media (max-width: 991px) {
+	.hero-bg {
+		inset: 0 32% 0 0;
+		opacity: 0.55;
+	}
+
+	.hero-note {
+		right: auto;
+		left: 24px;
+	}
+
+	.destination-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.floating-note {
+		margin-right: 0;
+	}
+}
+
 @media (max-width: 767px) {
 	.hero {
 		padding: 70px 0 55px;
-		min-height: 590px;
+		min-height: 540px;
 	}
 
 	.hero-bg {
@@ -409,7 +440,7 @@
 	}
 
 	.hero h1 {
-		font-size: 58px;
+		font-size: clamp(38px, 11vw, 56px);
 	}
 
 	.hero-note {
@@ -417,11 +448,17 @@
 	}
 
 	.section {
-		padding-top: 65px;
-		padding-bottom: 65px;
+		padding-top: 56px;
+		padding-bottom: 56px;
+	}
+
+	.destinations,
+	.quote-section {
+		padding: 56px 0;
 	}
 
 	.section-head {
+		flex-wrap: wrap;
 		align-items: start;
 		gap: 15px;
 	}
@@ -429,20 +466,37 @@
 	.section h2,
 	.section-head h2,
 	.why h2,
+	.quote-section h2,
 	.cta h2 {
 		font-size: 29px;
 	}
 
 	.destination-grid {
 		grid-template-columns: repeat(2, 1fr);
+		gap: 12px;
 	}
 
 	.destination {
 		height: 190px;
+		padding: 16px;
+	}
+
+	.destination span {
+		font-size: 18px;
 	}
 
 	.why-image {
-		height: 310px;
+		height: 290px;
+	}
+
+	.floating-note {
+		margin-top: -42px;
+		margin-right: 0;
+		max-width: calc(100% - 24px);
+	}
+
+	.review-card {
+		padding: 20px;
 	}
 
 	.quote-section blockquote {
@@ -452,5 +506,16 @@
 	.cta {
 		margin: 45px 12px;
 		padding: 35px 25px;
+	}
+}
+
+@media (max-width: 480px) {
+	.destination {
+		height: 165px;
+		padding: 14px;
+	}
+
+	.destination span {
+		font-size: 16px;
 	}
 }

@@ -138,7 +138,7 @@ export default function Home() {
 				{loading ? (
 					<div className="row g-4">
 						{[1, 2, 3].map((i) => (
-							<div className="col-md-4" key={i}>
+							<div className="col-md-6 col-lg-4" key={i}>
 								<div className="skeleton" />
 							</div>
 						))}
@@ -198,59 +198,61 @@ export default function Home() {
 			</section>
 
 			<section className="why section">
-				<div className="container row align-items-center g-5">
-					<div className="col-lg-6">
-						<h2>
-							نرتب التفاصيل.
-							<br />
-							<em>وأنت عِش اللحظة.</em>
-						</h2>
-						<p className="text-muted mt-3">
-							من أول فكرة وحتى العودة، فريقنا يهتم بكل التفاصيل لتكون تجربتك
-							سهلة، مريحة، ومليئة بالذكريات الجميلة.
-						</p>
-						<div className="feature-list">
-							<div>
-								<i className="bi bi-stars" />
-								<span>
-									<b>أماكن ليها روح</b>
-									<small>
-										بنختارلك رحلات وتجارب مجربة بجد، بعيد عن البرامج التقليدية
-										المكررة
-									</small>
-								</span>
-							</div>
-							<div>
-								<i className="bi bi-headset" />
-								<span>
-									<b>معاك في كل خطوة</b>
-									<small>
-										من أول سؤال قبل الحجز ولحد ما ترجع بالسلامة، هتلاقينا جنبك
-										وقت ما تحتاجنا
-									</small>
-								</span>
-							</div>
-							<div>
-								<i className="bi bi-heart" />
-								<span>
-									<b>اهتمام بالتفاصيل الصغيرة</b>
-									<small>
-										عشان عارفين إن كل مسافر ليه ذوقه، بنهتم باللي يريحك ويخلي
-										رحلتك شبهك
-									</small>
-								</span>
+				<div className="container">
+					<div className="row align-items-center g-4 g-lg-5">
+						<div className="col-lg-6">
+							<h2>
+								نرتب التفاصيل.
+								<br />
+								<em>وأنت عِش اللحظة.</em>
+							</h2>
+							<p className="text-muted mt-3">
+								من أول فكرة وحتى العودة، فريقنا يهتم بكل التفاصيل لتكون تجربتك
+								سهلة، مريحة، ومليئة بالذكريات الجميلة.
+							</p>
+							<div className="feature-list">
+								<div>
+									<i className="bi bi-stars" />
+									<span>
+										<b>أماكن ليها روح</b>
+										<small>
+											بنختارلك رحلات وتجارب مجربة بجد، بعيد عن البرامج التقليدية
+											المكررة
+										</small>
+									</span>
+								</div>
+								<div>
+									<i className="bi bi-headset" />
+									<span>
+										<b>معاك في كل خطوة</b>
+										<small>
+											من أول سؤال قبل الحجز ولحد ما ترجع بالسلامة، هتلاقينا جنبك
+											وقت ما تحتاجنا
+										</small>
+									</span>
+								</div>
+								<div>
+									<i className="bi bi-heart" />
+									<span>
+										<b>اهتمام بالتفاصيل الصغيرة</b>
+										<small>
+											عشان عارفين إن كل مسافر ليه ذوقه، بنهتم باللي يريحك ويخلي
+											رحلتك شبهك
+										</small>
+									</span>
+								</div>
 							</div>
 						</div>
-					</div>
-					<div className="col-lg-6">
-						<img
-							className="why-image"
-							src={getImageUrl("photo-1500530855697-b586d89ba3ee")}
-							alt="مسافر يستمتع بالطبيعة"
-						/>
-						<div className="floating-note">
-							<b>لحظات لا تُنسى</b>
-							<span>تبدأ باختيار واحد</span>
+						<div className="col-lg-6">
+							<img
+								className="why-image"
+								src={getImageUrl("photo-1500530855697-b586d89ba3ee")}
+								alt="مسافر يستمتع بالطبيعة"
+							/>
+							<div className="floating-note">
+								<b>لحظات لا تُنسى</b>
+								<span>تبدأ باختيار واحد</span>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -266,20 +268,22 @@ export default function Home() {
 						<i className="bi bi-compass" />
 						<span />
 					</div>
-					<div className="row g-4 mt-2">
+					<div className="row g-4 mt-2 justify-content-center">
 						{travelerReviews.map((review) => (
-							<div className="col-md-4" key={review.id}>
+							<div className="col-12 col-md-6 col-lg-4" key={review.id}>
 								<div className="review-card h-100">
 									<div className="quote-stars m-0 mb-2">
 										{"★".repeat(review.rating)}
 									</div>
 									<p className="review-comment-text">"{review.comment}"</p>
 									<div className="review-meta">
-										<div>
+										<div className="review-author">
 											<b>{review.reviewer_name}</b>
 											<small className="text-muted ms-2">· {review.city}</small>
 										</div>
-										<Link to="/trips">{review.tripTitle}</Link>
+										<Link to="/trips" className="review-trip-link">
+											{review.tripTitle}
+										</Link>
 									</div>
 								</div>
 							</div>
