@@ -1,3 +1,1 @@
-export default {
-	base: "/Booking-System/",
-};
+export default {};

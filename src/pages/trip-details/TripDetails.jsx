@@ -122,10 +122,18 @@ export default function TripDetails() {
 					) : reviews.length ? (
 						reviews.map((review, i) => (
 							<div className="review-row" key={review._id || review.id || i}>
-								{"★".repeat(Math.min(5, Math.max(1, Number(review.rating) || 5)))}
-								{"☆".repeat(5 - Math.min(5, Math.max(1, Number(review.rating) || 5)))}{" "}
-								<b>{review.fullName || review.userName || review.reviewer_name}</b>
-								{review.isDemo && <span className="demo-note">مثال توضيحي</span>}
+								{"★".repeat(
+									Math.min(5, Math.max(1, Number(review.rating) || 5)),
+								)}
+								{"☆".repeat(
+									5 - Math.min(5, Math.max(1, Number(review.rating) || 5)),
+								)}{" "}
+								<b>
+									{review.fullName || review.userName || review.reviewer_name}
+								</b>
+								{review.isDemo && (
+									<span className="demo-note">مثال توضيحي</span>
+								)}
 								<p>{review.comment}</p>
 							</div>
 						))
