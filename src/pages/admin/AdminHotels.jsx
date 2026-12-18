@@ -28,9 +28,8 @@ export default function AdminHotels() {
 		setError("");
 		try {
 			const res = await adminService.hotels({ page: currentPage, limit: 10 });
-			const list = Array.isArray(res) ? res : res.data || res.hotels || [];
-			setHotels(list);
-			setTotalPages(res.meta?.totalPages || 1);
+			setHotels(res.data);
+			setTotalPages(res.meta.totalPages);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل الفنادق");
 		}
@@ -47,14 +46,14 @@ export default function AdminHotels() {
 	};
 
 	const openEditModal = (hotel) => {
-		setEditId(hotel.id || hotel._id);
+		setEditId(hotel.id);
 		setForm({
-			name: hotel.name || "",
+			name: hotel.name,
 			city: hotel.city || "",
 			country: hotel.country || "",
 			address: hotel.address || "",
-			stars: hotel.stars ?? "",
-			imageUrl: hotel.imageUrl ?? hotel.image_url ?? "",
+			stars: hotel.stars || "",
+			imageUrl: hotel.image_url || "",
 			description: hotel.description || "",
 		});
 		setModalOpen(true);
@@ -159,36 +158,33 @@ export default function AdminHotels() {
 						</tr>
 					</thead>
 					<tbody>
-						{filteredHotels.map((hotel) => {
-							const id = hotel.id || hotel._id;
-							return (
-								<tr key={id}>
-									<td>{hotel.name}</td>
-									<td>{hotel.city || "—"}</td>
-									<td>{hotel.country || "—"}</td>
-									<td>{hotel.address || "—"}</td>
-									<td>{hotel.stars ? `${hotel.stars} ★` : "—"}</td>
-									<td>
-										<div className="d-flex gap-1 text-nowrap">
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-secondary"
-												onClick={() => openEditModal(hotel)}
-											>
-												تعديل
-											</button>
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-danger"
-												onClick={() => handleDelete(id)}
-											>
-												حذف
-											</button>
-										</div>
-									</td>
-								</tr>
-							);
-						})}
+						{filteredHotels.map((hotel) => (
+							<tr key={hotel.id}>
+								<td>{hotel.name}</td>
+								<td>{hotel.city || "—"}</td>
+								<td>{hotel.country || "—"}</td>
+								<td>{hotel.address || "—"}</td>
+								<td>{hotel.stars ? `${hotel.stars} ★` : "—"}</td>
+								<td>
+									<div className="d-flex gap-1 text-nowrap">
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-secondary"
+											onClick={() => openEditModal(hotel)}
+										>
+											تعديل
+										</button>
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-danger"
+											onClick={() => handleDelete(hotel.id)}
+										>
+											حذف
+										</button>
+									</div>
+								</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
 

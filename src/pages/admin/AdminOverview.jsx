@@ -3,17 +3,6 @@ import { Link } from "react-router-dom";
 import { adminService } from "../../services/admin";
 import { bookingsService } from "../../services/bookings";
 
-function getTotal(result, key) {
-	if (!result) return 0;
-	if (result.meta && typeof result.meta.total === "number") {
-		return result.meta.total;
-	}
-	const list = Array.isArray(result)
-		? result
-		: result[key] || result.data || [];
-	return Array.isArray(list) ? list.length : 0;
-}
-
 export default function AdminOverview() {
 	const [stats, setStats] = useState({
 		bookings: "—",
@@ -34,10 +23,10 @@ export default function AdminOverview() {
 			]);
 
 			setStats({
-				bookings: getTotal(bookingsRes, "bookings"),
-				trips: getTotal(tripsRes, "trips"),
-				hotels: getTotal(hotelsRes, "hotels"),
-				reviews: getTotal(reviewsRes, "reviews"),
+				bookings: bookingsRes.meta.total,
+				trips: tripsRes.meta.total,
+				hotels: hotelsRes.meta.total,
+				reviews: reviewsRes.meta.total,
 			});
 		} catch (err) {
 			setError(err.message || "تعذر تحميل إحصائيات لوحة التحكم");

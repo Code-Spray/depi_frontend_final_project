@@ -45,6 +45,7 @@ export default function Trips() {
 //     { "id": 1, "day_number": 1, "title": "Arrival", "description": "Check-in and free time" }
 //   ]
 // }
+
 	const perPage = 6;
 	const visibleTrips = trips.filter((item) => item.isVisible !== false);
 	const totalPages = Math.ceil(visibleTrips.length / perPage);

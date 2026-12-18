@@ -23,16 +23,14 @@ export default function AdminBookingDetails() {
 		setError("");
 		try {
 			const res = await bookingsService.adminGet(id);
-			const data = res.data || res.booking || res;
+			const data = res.data;
 			setBooking(data);
 
-			if (data?.userId) {
-				try {
-					const userData = await authService.user(data.userId);
-					setAccountUser(userData);
-				} catch {
-					setAccountUser(null);
-				}
+			try {
+				const userData = await authService.user(data.userId);
+				setAccountUser(userData);
+			} catch {
+				setAccountUser(null);
 			}
 		} catch (err) {
 			setError(err.message || "تعذر تحميل تفاصيل الحجز");
@@ -70,14 +68,12 @@ export default function AdminBookingDetails() {
 		return null;
 	}
 
-	const createdDate = booking.createdAt
-		? new Date(booking.createdAt).toLocaleString("ar-EG")
-		: "—";
+	const createdDate = new Date(booking.createdAt).toLocaleString("ar-EG");
 
 	return (
 		<div>
 			<div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
-				<h1>تفاصيل الحجز #{booking.id || id}</h1>
+				<h1>تفاصيل الحجز #{booking.id}</h1>
 				<Link to="/admin/bookings" className="btn btn-outline-secondary">
 					العودة للقائمة
 				</Link>
@@ -94,21 +90,20 @@ export default function AdminBookingDetails() {
 				<div className="row g-3">
 					<div className="col-md-6">
 						<small className="text-muted">الاسم الكامل</small>
-						<div>{booking.fullName || "—"}</div>
+						<div>{booking.fullName}</div>
 					</div>
 					<div className="col-md-6">
 						<small className="text-muted">البريد الإلكتروني</small>
-						<div>{booking.email || "—"}</div>
+						<div>{booking.email}</div>
 					</div>
 					<div className="col-md-6">
 						<small className="text-muted">رقم الهاتف</small>
-						<div>{booking.phone || "—"}</div>
+						<div>{booking.phone}</div>
 					</div>
 					<div className="col-md-6">
 						<small className="text-muted">الرحلة</small>
 						<div>
-							{booking.trip?.title || "—"}
-							{booking.trip?.price ? ` (${booking.trip.price} ج.م)` : ""}
+							{booking.trip.title} ({booking.trip.price} ج.م)
 						</div>
 					</div>
 					<div className="col-md-6">
@@ -117,7 +112,7 @@ export default function AdminBookingDetails() {
 					</div>
 					<div className="col-md-6">
 						<small className="text-muted">عدد المسافرين</small>
-						<div>{booking.travelersCount || "—"}</div>
+						<div>{booking.travelersCount}</div>
 					</div>
 					<div className="col-md-6">
 						<small className="text-muted">تاريخ الطلب</small>
@@ -125,7 +120,7 @@ export default function AdminBookingDetails() {
 					</div>
 					<div className="col-md-6">
 						<small className="text-muted">رقم المستخدم</small>
-						<div>{booking.userId || "—"}</div>
+						<div>{booking.userId}</div>
 					</div>
 					<div className="col-12">
 						<small className="text-muted">ملاحظات</small>
@@ -137,7 +132,7 @@ export default function AdminBookingDetails() {
 					حالة الحجز
 					<select
 						className="form-select mt-1"
-						value={booking.status || "New"}
+						value={booking.status}
 						onChange={(e) => handleStatusChange(e.target.value)}
 					>
 						{STATUS_OPTIONS.map((status) => (
@@ -155,15 +150,15 @@ export default function AdminBookingDetails() {
 					<div className="row g-3">
 						<div className="col-md-4">
 							<small className="text-muted">اسم المستخدم</small>
-							<div>{accountUser.username || "—"}</div>
+							<div>{accountUser.username}</div>
 						</div>
 						<div className="col-md-4">
 							<small className="text-muted">الاسم المستعار</small>
-							<div>{accountUser.nickname || "—"}</div>
+							<div>{accountUser.nickname}</div>
 						</div>
 						<div className="col-md-4">
 							<small className="text-muted">بريد الحساب</small>
-							<div>{accountUser.email || "—"}</div>
+							<div>{accountUser.email}</div>
 						</div>
 					</div>
 				</div>

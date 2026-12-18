@@ -29,9 +29,8 @@ export default function AdminBookings() {
 				limit: 10,
 				status: currentStatus,
 			});
-			const list = Array.isArray(res) ? res : res.data || res.bookings || [];
-			setBookings(list);
-			setTotalPages(res.meta?.totalPages || 1);
+			setBookings(res.data);
+			setTotalPages(res.meta.totalPages);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل الحجوزات");
 		}
@@ -56,10 +55,10 @@ export default function AdminBookings() {
 	const filteredBookings = bookings.filter((item) => {
 		const text = [
 			item.id,
-			item.full_name || item.fullName,
+			item.full_name,
 			item.email,
 			item.phone,
-			item.trip_title || item.trip?.title,
+			item.trip_title,
 			item.status,
 		]
 			.filter(Boolean)
@@ -127,55 +126,47 @@ export default function AdminBookings() {
 						</tr>
 					</thead>
 					<tbody>
-						{filteredBookings.map((item) => {
-							const id = item.id || item._id;
-							const name = item.full_name || item.fullName || "—";
-							const tripTitle = item.trip_title || item.trip?.title || "—";
-							const travelers = item.travelers ?? item.travelersCount ?? "—";
-							const date = item.preferred_date || item.travelDate || "—";
-
-							return (
-								<tr key={id}>
-									<td>
-										<Link
-											to={`/admin/bookings/${id}`}
-											className="btn btn-link p-0"
-										>
-											#{id}
-										</Link>
-									</td>
-									<td>{name}</td>
-									<td>{item.email || "—"}</td>
-									<td>{item.phone || "—"}</td>
-									<td>{tripTitle}</td>
-									<td>{travelers}</td>
-									<td>{date}</td>
-									<td>
-										<select
-											className="form-select form-select-sm"
-											value={item.status || "New"}
-											onChange={(e) =>
-												handleStatusChange(id, e.target.value)
-											}
-										>
-											{STATUS_OPTIONS.map((status) => (
-												<option key={status} value={status}>
-													{STATUS_LABELS[status]}
-												</option>
-											))}
-										</select>
-									</td>
-									<td>
-										<Link
-											to={`/admin/bookings/${id}`}
-											className="btn btn-sm btn-outline-secondary"
-										>
-											التفاصيل
-										</Link>
-									</td>
-								</tr>
-							);
-						})}
+						{filteredBookings.map((item) => (
+							<tr key={item.id}>
+								<td>
+									<Link
+										to={`/admin/bookings/${item.id}`}
+										className="btn btn-link p-0"
+									>
+										#{item.id}
+									</Link>
+								</td>
+								<td>{item.full_name}</td>
+								<td>{item.email}</td>
+								<td>{item.phone}</td>
+								<td>{item.trip_title}</td>
+								<td>{item.travelers}</td>
+								<td>{item.preferred_date || "—"}</td>
+								<td>
+									<select
+										className="form-select form-select-sm"
+										value={item.status}
+										onChange={(e) =>
+											handleStatusChange(item.id, e.target.value)
+										}
+									>
+										{STATUS_OPTIONS.map((status) => (
+											<option key={status} value={status}>
+												{STATUS_LABELS[status]}
+											</option>
+										))}
+									</select>
+								</td>
+								<td>
+									<Link
+										to={`/admin/bookings/${item.id}`}
+										className="btn btn-sm btn-outline-secondary"
+									>
+										التفاصيل
+									</Link>
+								</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
 

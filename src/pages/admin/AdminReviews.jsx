@@ -19,9 +19,8 @@ export default function AdminReviews() {
 				limit: 10,
 				isVisible: currentFilter,
 			});
-			const list = Array.isArray(res) ? res : res.data || res.reviews || [];
-			setReviews(list);
-			setTotalPages(res.meta?.totalPages || 1);
+			setReviews(res.data);
+			setTotalPages(res.meta.totalPages);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل التقييمات");
 		}
@@ -32,12 +31,10 @@ export default function AdminReviews() {
 	}, [page, visibleFilter]);
 
 	const handleToggleVisibility = async (review) => {
-		const id = review.id || review._id;
-		const currentlyVisible = (review.isVisible ?? review.is_visible) !== false;
 		setError("");
 		setNotice("");
 		try {
-			await adminService.reviewVisibility(id, !currentlyVisible);
+			await adminService.reviewVisibility(review.id, !review.is_visible);
 			setNotice("تم تحديث حالة ظهور التقييم.");
 			loadReviews(page, visibleFilter);
 		} catch (err) {
@@ -59,11 +56,7 @@ export default function AdminReviews() {
 	};
 
 	const filteredReviews = reviews.filter((review) => {
-		const text = [
-			review.reviewer_name || review.userName || review.fullName,
-			review.trip_title || review.trip?.title,
-			review.comment,
-		]
+		const text = [review.reviewer_name, review.trip_title, review.comment]
 			.filter(Boolean)
 			.join(" ")
 			.toLowerCase();
@@ -123,59 +116,43 @@ export default function AdminReviews() {
 						</tr>
 					</thead>
 					<tbody>
-						{filteredReviews.map((review) => {
-							const id = review.id || review._id;
-							const isVisible =
-								(review.isVisible ?? review.is_visible) !== false;
-							const reviewer =
-								review.reviewer_name ||
-								review.userName ||
-								review.fullName ||
-								"—";
-							const tripTitle =
-								review.trip_title ||
-								review.trip?.title ||
-								review.trip_id ||
-								"—";
-
-							return (
-								<tr key={id}>
-									<td>{reviewer}</td>
-									<td>{tripTitle}</td>
-									<td>{review.rating ? `${review.rating} ★` : "—"}</td>
-									<td className="review-comment">{review.comment || "—"}</td>
-									<td>
-										<span
-											className={`badge ${
-												isVisible
-													? "bg-success-subtle text-success-emphasis"
-													: "bg-secondary-subtle text-dark"
-											}`}
+						{filteredReviews.map((review) => (
+							<tr key={review.id}>
+								<td>{review.reviewer_name}</td>
+								<td>{review.trip_title}</td>
+								<td>{review.rating} ★</td>
+								<td className="review-comment">{review.comment}</td>
+								<td>
+									<span
+										className={`badge ${
+											review.is_visible
+												? "bg-success-subtle text-success-emphasis"
+												: "bg-secondary-subtle text-dark"
+										}`}
+									>
+										{review.is_visible ? "ظاهر" : "مخفي"}
+									</span>
+								</td>
+								<td>
+									<div className="d-flex gap-1 text-nowrap">
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-secondary"
+											onClick={() => handleToggleVisibility(review)}
 										>
-											{isVisible ? "ظاهر" : "مخفي"}
-										</span>
-									</td>
-									<td>
-										<div className="d-flex gap-1 text-nowrap">
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-secondary"
-												onClick={() => handleToggleVisibility(review)}
-											>
-												{isVisible ? "إخفاء" : "إظهار"}
-											</button>
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-danger"
-												onClick={() => handleDelete(id)}
-											>
-												حذف
-											</button>
-										</div>
-									</td>
-								</tr>
-							);
-						})}
+											{review.is_visible ? "إخفاء" : "إظهار"}
+										</button>
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-danger"
+											onClick={() => handleDelete(review.id)}
+										>
+											حذف
+										</button>
+									</div>
+								</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
 

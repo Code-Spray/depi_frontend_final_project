@@ -20,7 +20,9 @@ export default function Signup() {
 
 		try {
 			const result = await login({ nickname, username, email, password }, true);
+
 			const signedUser = result.user || result.data?.user || result.data;
+			
 			const isUserAdmin =
 				(signedUser?.role || signedUser?.userType) === "admin";
 			const destination =

@@ -36,9 +36,8 @@ export default function AdminTrips() {
 				limit: 10,
 				isVisible: currentFilter,
 			});
-			const list = Array.isArray(res) ? res : res.data || res.trips || [];
-			setTrips(list);
-			setTotalPages(res.meta?.totalPages || 1);
+			setTrips(res.data);
+			setTotalPages(res.meta.totalPages);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل الرحلات");
 		}
@@ -47,8 +46,7 @@ export default function AdminTrips() {
 	const loadHotels = async () => {
 		try {
 			const res = await adminService.hotels({ page: 1, limit: 100 });
-			const list = Array.isArray(res) ? res : res.data || res.hotels || [];
-			setHotels(list);
+			setHotels(res.data);
 		} catch {
 			setHotels([]);
 		}
@@ -69,25 +67,21 @@ export default function AdminTrips() {
 	};
 
 	const openEditModal = (trip) => {
-		const id = trip.id || trip._id;
-		const rawItinerary = trip.itinerary || trip.days || [];
-		const formattedItinerary = rawItinerary.map((day, index) => ({
-			dayNumber: day.dayNumber ?? day.day_number ?? index + 1,
-			title: day.title || "",
-			description: day.description || "",
-		}));
-
-		setEditId(id);
+		setEditId(trip.id);
 		setForm({
-			title: trip.title || "",
-			destination: trip.destination || "",
+			title: trip.title,
+			destination: trip.destination,
 			description: trip.description || "",
-			price: trip.price ?? "",
-			durationDays: trip.durationDays ?? trip.duration_days ?? "",
-			imageUrl: trip.imageUrl ?? trip.image_url ?? "",
-			hotelId: trip.hotelId ?? trip.hotel_id ?? "",
-			isVisible: (trip.isVisible ?? trip.is_visible) !== false,
-			itinerary: formattedItinerary,
+			price: trip.price,
+			durationDays: trip.duration_days,
+			imageUrl: trip.image_url || "",
+			hotelId: trip.hotel_id || "",
+			isVisible: trip.is_visible,
+			itinerary: trip.itinerary.map((day) => ({
+				dayNumber: day.day_number,
+				title: day.title,
+				description: day.description || "",
+			})),
 		});
 		setModalOpen(true);
 	};
@@ -153,12 +147,10 @@ export default function AdminTrips() {
 	};
 
 	const handleToggleVisibility = async (trip) => {
-		const id = trip.id || trip._id;
-		const currentlyVisible = (trip.isVisible ?? trip.is_visible) !== false;
 		setError("");
 		setNotice("");
 		try {
-			await adminService.visibility(id, !currentlyVisible);
+			await adminService.visibility(trip.id, !trip.is_visible);
 			setNotice("تم تحديث حالة ظهور الرحلة.");
 			loadTrips(page, visibleFilter);
 		} catch (err) {
@@ -181,7 +173,7 @@ export default function AdminTrips() {
 
 	const getHotelName = (hotelId) => {
 		if (!hotelId) return "—";
-		const found = hotels.find((h) => String(h.id || h._id) === String(hotelId));
+		const found = hotels.find((h) => h.id === hotelId);
 		return found ? found.name : `#${hotelId}`;
 	};
 
@@ -254,58 +246,51 @@ export default function AdminTrips() {
 						</tr>
 					</thead>
 					<tbody>
-						{filteredTrips.map((trip) => {
-							const id = trip.id || trip._id;
-							const isVisible = (trip.isVisible ?? trip.is_visible) !== false;
-							const duration = trip.durationDays ?? trip.duration_days;
-							const hotelId = trip.hotelId ?? trip.hotel_id;
-
-							return (
-								<tr key={id}>
-									<td>{trip.title}</td>
-									<td>{trip.destination}</td>
-									<td>{trip.price} ج.م</td>
-									<td>{duration}</td>
-									<td>{getHotelName(hotelId)}</td>
-									<td>
-										<span
-											className={`badge ${
-												isVisible
-													? "bg-success-subtle text-success-emphasis"
-													: "bg-secondary-subtle text-dark"
-											}`}
+						{filteredTrips.map((trip) => (
+							<tr key={trip.id}>
+								<td>{trip.title}</td>
+								<td>{trip.destination}</td>
+								<td>{trip.price} ج.م</td>
+								<td>{trip.duration_days}</td>
+								<td>{getHotelName(trip.hotel_id)}</td>
+								<td>
+									<span
+										className={`badge ${
+											trip.is_visible
+												? "bg-success-subtle text-success-emphasis"
+												: "bg-secondary-subtle text-dark"
+										}`}
+									>
+										{trip.is_visible ? "ظاهر" : "مخفي"}
+									</span>
+								</td>
+								<td>
+									<div className="d-flex gap-1 text-nowrap">
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-secondary"
+											onClick={() => openEditModal(trip)}
 										>
-											{isVisible ? "ظاهر" : "مخفي"}
-										</span>
-									</td>
-									<td>
-										<div className="d-flex gap-1 text-nowrap">
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-secondary"
-												onClick={() => openEditModal(trip)}
-											>
-												تعديل
-											</button>
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-secondary"
-												onClick={() => handleToggleVisibility(trip)}
-											>
-												{isVisible ? "إخفاء" : "إظهار"}
-											</button>
-											<button
-												type="button"
-												className="btn btn-sm btn-outline-danger"
-												onClick={() => handleDelete(id)}
-											>
-												حذف
-											</button>
-										</div>
-									</td>
-								</tr>
-							);
-						})}
+											تعديل
+										</button>
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-secondary"
+											onClick={() => handleToggleVisibility(trip)}
+										>
+											{trip.is_visible ? "إخفاء" : "إظهار"}
+										</button>
+										<button
+											type="button"
+											className="btn btn-sm btn-outline-danger"
+											onClick={() => handleDelete(trip.id)}
+										>
+											حذف
+										</button>
+									</div>
+								</td>
+							</tr>
+						))}
 					</tbody>
 				</table>
 
@@ -412,10 +397,7 @@ export default function AdminTrips() {
 									>
 										<option value="">بدون فندق مرتبط</option>
 										{hotels.map((hotel) => (
-											<option
-												key={hotel.id || hotel._id}
-												value={hotel.id || hotel._id}
-											>
+											<option key={hotel.id} value={hotel.id}>
 												{hotel.name}
 												{hotel.city ? ` — ${hotel.city}` : ""}
 											</option>
