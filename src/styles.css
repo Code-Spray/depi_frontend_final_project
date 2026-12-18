@@ -152,12 +152,6 @@ h2 em {
 	color: white;
 }
 
-.skeleton {
-	height: 340px;
-	background: linear-gradient(100deg, #f1f1ec 30%, #fafaf8 50%, #f1f1ec 70%);
-	border-radius: 14px;
-}
-
 .demo-note {
 	background: #f6e9bd;
 	color: #55461f;

@@ -11,11 +11,9 @@ export default function Login() {
 	const [username, setUsername] = useState("");
 	const [password, setPassword] = useState("");
 	const [error, setError] = useState("");
-	const [busy, setBusy] = useState(false);
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		setBusy(true);
 		setError("");
 
 		try {
@@ -28,8 +26,6 @@ export default function Login() {
 			navigate(destination);
 		} catch (err) {
 			setError(err.message);
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -64,8 +60,8 @@ export default function Login() {
 					/>
 				</label>
 
-				<button className="btn btn-primary rounded-pill w-100" disabled={busy}>
-					{busy ? "جارٍ المعالجة…" : "دخول"}
+				<button className="btn btn-primary rounded-pill w-100">
+					دخول
 				</button>
 
 				<div className="text-center mt-3">

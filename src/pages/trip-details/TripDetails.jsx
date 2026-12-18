@@ -10,26 +10,21 @@ import "./TripDetails.css";
 export default function TripDetails() {
 	const { id } = useParams();
 	const [trip, setTrip] = useState(null);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 
 	const [reviews, setReviews] = useState([]);
-	const [reviewsLoading, setReviewsLoading] = useState(true);
 	const [reviewsError, setReviewsError] = useState("");
 
 	const loadTrip = () => {
-		setLoading(true);
 		setError("");
 
 		tripsService
 			.get(id)
 			.then((res) => setTrip(res.trip || res.data?.trip || res.data || res))
-			.catch((err) => setError(err.message))
-			.finally(() => setLoading(false));
+			.catch((err) => setError(err.message));
 	};
 
 	const loadReviews = () => {
-		setReviewsLoading(true);
 		setReviewsError("");
 
 		reviewsService
@@ -40,20 +35,13 @@ export default function TripDetails() {
 					: res.reviews || res.data?.reviews || res.data || [];
 				setReviews(list);
 			})
-			.catch((err) => setReviewsError(err.message))
-			.finally(() => setReviewsLoading(false));
+			.catch((err) => setReviewsError(err.message));
 	};
 
 	useEffect(() => {
 		loadTrip();
 		loadReviews();
 	}, [id]);
-
-	if (loading) {
-		return (
-			<main className="container page-space">جارٍ تحميل تفاصيل الرحلة…</main>
-		);
-	}
 
 	if (error) {
 		return (
@@ -107,9 +95,7 @@ export default function TripDetails() {
 					)}
 
 					<h3 className="mt-5">آراء المسافرين</h3>
-					{reviewsLoading ? (
-						<p>جارٍ تحميل التقييمات…</p>
-					) : reviewsError ? (
+					{reviewsError ? (
 						<div className="alert alert-warning">
 							{reviewsError}
 							<button

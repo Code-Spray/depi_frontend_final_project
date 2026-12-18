@@ -16,7 +16,6 @@ const EMPTY_TRIP = {
 export default function AdminTrips() {
 	const [trips, setTrips] = useState([]);
 	const [hotels, setHotels] = useState([]);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 	const [notice, setNotice] = useState("");
 
@@ -28,10 +27,8 @@ export default function AdminTrips() {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [editId, setEditId] = useState(null);
 	const [form, setForm] = useState(EMPTY_TRIP);
-	const [saving, setSaving] = useState(false);
 
 	const loadTrips = async (currentPage, currentFilter) => {
-		setLoading(true);
 		setError("");
 		try {
 			const res = await adminService.trips({
@@ -44,8 +41,6 @@ export default function AdminTrips() {
 			setTotalPages(res.meta?.totalPages || 1);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل الرحلات");
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -128,7 +123,6 @@ export default function AdminTrips() {
 
 	const handleSave = async (e) => {
 		e.preventDefault();
-		setSaving(true);
 		setError("");
 		setNotice("");
 
@@ -155,8 +149,6 @@ export default function AdminTrips() {
 			loadTrips(page, visibleFilter);
 		} catch (err) {
 			setError(err.message || "تعذر حفظ الرحلة");
-		} finally {
-			setSaving(false);
 		}
 	};
 
@@ -248,85 +240,81 @@ export default function AdminTrips() {
 				</button>
 			</div>
 
-			{loading ? (
-				<p className="py-4">جارٍ تحميل الرحلات…</p>
-			) : (
-				<div className="table-responsive mt-3">
-					<table className="table align-middle">
-						<thead>
-							<tr>
-								<th>الرحلة</th>
-								<th>الوجهة</th>
-								<th>السعر</th>
-								<th>الأيام</th>
-								<th>الفندق</th>
-								<th>الظهور</th>
-								<th>الإجراءات</th>
-							</tr>
-						</thead>
-						<tbody>
-							{filteredTrips.map((trip) => {
-								const id = trip.id || trip._id;
-								const isVisible = (trip.isVisible ?? trip.is_visible) !== false;
-								const duration = trip.durationDays ?? trip.duration_days;
-								const hotelId = trip.hotelId ?? trip.hotel_id;
+			<div className="table-responsive mt-3">
+				<table className="table align-middle">
+					<thead>
+						<tr>
+							<th>الرحلة</th>
+							<th>الوجهة</th>
+							<th>السعر</th>
+							<th>الأيام</th>
+							<th>الفندق</th>
+							<th>الظهور</th>
+							<th>الإجراءات</th>
+						</tr>
+					</thead>
+					<tbody>
+						{filteredTrips.map((trip) => {
+							const id = trip.id || trip._id;
+							const isVisible = (trip.isVisible ?? trip.is_visible) !== false;
+							const duration = trip.durationDays ?? trip.duration_days;
+							const hotelId = trip.hotelId ?? trip.hotel_id;
 
-								return (
-									<tr key={id}>
-										<td>{trip.title}</td>
-										<td>{trip.destination}</td>
-										<td>{trip.price} ج.م</td>
-										<td>{duration}</td>
-										<td>{getHotelName(hotelId)}</td>
-										<td>
-											<span
-												className={`badge ${
-													isVisible
-														? "bg-success-subtle text-success-emphasis"
-														: "bg-secondary-subtle text-dark"
-												}`}
+							return (
+								<tr key={id}>
+									<td>{trip.title}</td>
+									<td>{trip.destination}</td>
+									<td>{trip.price} ج.م</td>
+									<td>{duration}</td>
+									<td>{getHotelName(hotelId)}</td>
+									<td>
+										<span
+											className={`badge ${
+												isVisible
+													? "bg-success-subtle text-success-emphasis"
+													: "bg-secondary-subtle text-dark"
+											}`}
+										>
+											{isVisible ? "ظاهر" : "مخفي"}
+										</span>
+									</td>
+									<td>
+										<div className="d-flex gap-1 text-nowrap">
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-secondary"
+												onClick={() => openEditModal(trip)}
 											>
-												{isVisible ? "ظاهر" : "مخفي"}
-											</span>
-										</td>
-										<td>
-											<div className="d-flex gap-1 text-nowrap">
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-secondary"
-													onClick={() => openEditModal(trip)}
-												>
-													تعديل
-												</button>
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-secondary"
-													onClick={() => handleToggleVisibility(trip)}
-												>
-													{isVisible ? "إخفاء" : "إظهار"}
-												</button>
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-danger"
-													onClick={() => handleDelete(id)}
-												>
-													حذف
-												</button>
-											</div>
-										</td>
-									</tr>
-								);
-							})}
-						</tbody>
-					</table>
+												تعديل
+											</button>
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-secondary"
+												onClick={() => handleToggleVisibility(trip)}
+											>
+												{isVisible ? "إخفاء" : "إظهار"}
+											</button>
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-danger"
+												onClick={() => handleDelete(id)}
+											>
+												حذف
+											</button>
+										</div>
+									</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
 
-					{filteredTrips.length === 0 && (
-						<div className="empty-state">لا توجد رحلات مطابقة.</div>
-					)}
-				</div>
-			)}
+				{filteredTrips.length === 0 && (
+					<div className="empty-state">لا توجد رحلات مطابقة.</div>
+				)}
+			</div>
 
-			{!loading && totalPages > 1 && (
+			{totalPages > 1 && (
 				<div className="d-flex justify-content-center gap-2 mt-3">
 					{Array.from({ length: totalPages }, (_, i) => (
 						<button
@@ -559,10 +547,9 @@ export default function AdminTrips() {
 
 							<button
 								type="submit"
-								disabled={saving}
 								className="btn btn-primary w-100 mt-3"
 							>
-								{saving ? "جارٍ الحفظ…" : "حفظ الرحلة"}
+								حفظ الرحلة
 							</button>
 						</form>
 					</div>

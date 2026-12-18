@@ -16,12 +16,10 @@ export default function AdminBookingDetails() {
 	const { id } = useParams();
 	const [booking, setBooking] = useState(null);
 	const [accountUser, setAccountUser] = useState(null);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 	const [notice, setNotice] = useState("");
 
 	const loadBooking = async () => {
-		setLoading(true);
 		setError("");
 		try {
 			const res = await bookingsService.adminGet(id);
@@ -38,8 +36,6 @@ export default function AdminBookingDetails() {
 			}
 		} catch (err) {
 			setError(err.message || "تعذر تحميل تفاصيل الحجز");
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -58,10 +54,6 @@ export default function AdminBookingDetails() {
 			setError(err.message || "تعذر تحديث حالة الحجز");
 		}
 	};
-
-	if (loading) {
-		return <p className="py-4">جارٍ تحميل تفاصيل الحجز…</p>;
-	}
 
 	if (error && !booking) {
 		return (

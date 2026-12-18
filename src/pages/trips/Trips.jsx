@@ -5,12 +5,10 @@ import { tripsService } from "../../services/trips";
 
 export default function Trips() {
 	const [trips, setTrips] = useState([]);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 	const [page, setPage] = useState(1);
 
 	const loadTrips = () => {
-		setLoading(true);
 		setError("");
 
 		tripsService
@@ -23,9 +21,6 @@ export default function Trips() {
 			})
 			.catch((err) => {
 				setError(err.message);
-			})
-			.finally(() => {
-				setLoading(false);
 			});
 	};
 
@@ -33,6 +28,23 @@ export default function Trips() {
 		loadTrips();
 	}, []);
 
+
+// 	{
+//   "id": 1,
+//   "title": "Sharm Weekend",
+//   "destination": "Sharm El Sheikh",
+//   "description": "Sample trip for testing",
+//   "price": "5500.00",
+//   "duration_days": 3,
+//   "image_url": null,
+//   "hotel_id": 1,
+//   "is_visible": true,
+//   "created_at": "2026-12-02T10:30:00.000Z",
+//   "updated_at": "2026-12-02T10:30:00.000Z",
+//   "itinerary": [
+//     { "id": 1, "day_number": 1, "title": "Arrival", "description": "Check-in and free time" }
+//   ]
+// }
 	const perPage = 6;
 	const visibleTrips = trips.filter((item) => item.isVisible !== false);
 	const totalPages = Math.ceil(visibleTrips.length / perPage);
@@ -45,9 +57,7 @@ export default function Trips() {
 			</h1>
 			<p className="text-muted">رحلات صُممت لتصنع ذكريات تدوم.</p>
 
-			{loading ? (
-				<p>جارٍ تحميل الرحلات…</p>
-			) : error ? (
+			{error ? (
 				<div className="alert alert-warning">
 					{error}{" "}
 					<button onClick={loadTrips} className="btn btn-sm btn-dark ms-3">

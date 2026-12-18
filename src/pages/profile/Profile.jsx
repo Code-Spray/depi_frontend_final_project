@@ -36,11 +36,9 @@ export default function Profile() {
 	const { user, isAuthenticated } = useAuth();
 	const [profile, setProfile] = useState(user);
 	const [bookings, setBookings] = useState([]);
-	const [bookingsLoading, setBookingsLoading] = useState(true);
 	const [bookingsError, setBookingsError] = useState("");
 
 	const loadBookings = () => {
-		setBookingsLoading(true);
 		setBookingsError("");
 		bookingsService
 			.list()
@@ -50,9 +48,6 @@ export default function Profile() {
 			})
 			.catch((err) => {
 				setBookingsError(err.message || "تعذر تحميل حجوزاتك.");
-			})
-			.finally(() => {
-				setBookingsLoading(false);
 			});
 	};
 
@@ -133,16 +128,14 @@ export default function Profile() {
 			<section className="mt-4">
 				<div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
 					<h2 className="h4 mb-0">حجوزاتي</h2>
-					{!bookingsLoading && !bookingsError && (
+					{!bookingsError && (
 						<span className="text-muted small">
 							إجمالي الحجوزات: {bookings.length}
 						</span>
 					)}
 				</div>
 
-				{bookingsLoading ? (
-					<div className="empty-state">جارٍ تحميل حجوزاتك…</div>
-				) : bookingsError ? (
+				{bookingsError ? (
 					<div className="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2">
 						<span>{bookingsError}</span>
 						<button

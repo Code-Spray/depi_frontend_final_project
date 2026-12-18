@@ -13,7 +13,6 @@ const EMPTY_HOTEL = {
 
 export default function AdminHotels() {
 	const [hotels, setHotels] = useState([]);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 	const [notice, setNotice] = useState("");
 
@@ -24,10 +23,8 @@ export default function AdminHotels() {
 	const [modalOpen, setModalOpen] = useState(false);
 	const [editId, setEditId] = useState(null);
 	const [form, setForm] = useState(EMPTY_HOTEL);
-	const [saving, setSaving] = useState(false);
 
 	const loadHotels = async (currentPage) => {
-		setLoading(true);
 		setError("");
 		try {
 			const res = await adminService.hotels({ page: currentPage, limit: 10 });
@@ -36,8 +33,6 @@ export default function AdminHotels() {
 			setTotalPages(res.meta?.totalPages || 1);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل الفنادق");
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -72,7 +67,6 @@ export default function AdminHotels() {
 
 	const handleSave = async (e) => {
 		e.preventDefault();
-		setSaving(true);
 		setError("");
 		setNotice("");
 
@@ -93,8 +87,6 @@ export default function AdminHotels() {
 			loadHotels(page);
 		} catch (err) {
 			setError(err.message || "تعذر حفظ الفندق");
-		} finally {
-			setSaving(false);
 		}
 	};
 
@@ -154,62 +146,58 @@ export default function AdminHotels() {
 				</button>
 			</div>
 
-			{loading ? (
-				<p className="py-4">جارٍ تحميل الفنادق…</p>
-			) : (
-				<div className="table-responsive mt-3">
-					<table className="table align-middle">
-						<thead>
-							<tr>
-								<th>الفندق</th>
-								<th>المدينة</th>
-								<th>الدولة</th>
-								<th>العنوان</th>
-								<th>النجوم</th>
-								<th>الإجراءات</th>
-							</tr>
-						</thead>
-						<tbody>
-							{filteredHotels.map((hotel) => {
-								const id = hotel.id || hotel._id;
-								return (
-									<tr key={id}>
-										<td>{hotel.name}</td>
-										<td>{hotel.city || "—"}</td>
-										<td>{hotel.country || "—"}</td>
-										<td>{hotel.address || "—"}</td>
-										<td>{hotel.stars ? `${hotel.stars} ★` : "—"}</td>
-										<td>
-											<div className="d-flex gap-1 text-nowrap">
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-secondary"
-													onClick={() => openEditModal(hotel)}
-												>
-													تعديل
-												</button>
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-danger"
-													onClick={() => handleDelete(id)}
-												>
-													حذف
-												</button>
-											</div>
-										</td>
-									</tr>
-								);
-							})}
-						</tbody>
-					</table>
+			<div className="table-responsive mt-3">
+				<table className="table align-middle">
+					<thead>
+						<tr>
+							<th>الفندق</th>
+							<th>المدينة</th>
+							<th>الدولة</th>
+							<th>العنوان</th>
+							<th>النجوم</th>
+							<th>الإجراءات</th>
+						</tr>
+					</thead>
+					<tbody>
+						{filteredHotels.map((hotel) => {
+							const id = hotel.id || hotel._id;
+							return (
+								<tr key={id}>
+									<td>{hotel.name}</td>
+									<td>{hotel.city || "—"}</td>
+									<td>{hotel.country || "—"}</td>
+									<td>{hotel.address || "—"}</td>
+									<td>{hotel.stars ? `${hotel.stars} ★` : "—"}</td>
+									<td>
+										<div className="d-flex gap-1 text-nowrap">
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-secondary"
+												onClick={() => openEditModal(hotel)}
+											>
+												تعديل
+											</button>
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-danger"
+												onClick={() => handleDelete(id)}
+											>
+												حذف
+											</button>
+										</div>
+									</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
 
-					{filteredHotels.length === 0 && (
-						<div className="empty-state">لا توجد فنادق مطابقة.</div>
-					)}
-				</div>
-			)}
+				{filteredHotels.length === 0 && (
+					<div className="empty-state">لا توجد فنادق مطابقة.</div>
+				)}
+			</div>
 
-			{!loading && totalPages > 1 && (
+			{totalPages > 1 && (
 				<div className="d-flex justify-content-center gap-2 mt-3">
 					{Array.from({ length: totalPages }, (_, i) => (
 						<button
@@ -339,10 +327,9 @@ export default function AdminHotels() {
 
 							<button
 								type="submit"
-								disabled={saving}
 								className="btn btn-primary w-100 mt-3"
 							>
-								{saving ? "جارٍ الحفظ…" : "حفظ الفندق"}
+								حفظ الفندق
 							</button>
 						</form>
 					</div>

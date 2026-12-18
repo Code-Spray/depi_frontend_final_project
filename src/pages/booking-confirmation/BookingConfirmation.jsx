@@ -10,7 +10,6 @@ export default function BookingConfirmation() {
 	const { isAuthenticated } = useAuth();
 	const [booking, setBooking] = useState(null);
 	const [error, setError] = useState("");
-	const [loading, setLoading] = useState(true);
 
 	useEffect(() => {
 		if (!isAuthenticated) return;
@@ -20,8 +19,7 @@ export default function BookingConfirmation() {
 			.then((res) =>
 				setBooking(res.booking || res.data?.booking || res.data || res),
 			)
-			.catch((err) => setError(err.message))
-			.finally(() => setLoading(false));
+			.catch((err) => setError(err.message));
 	}, [id, isAuthenticated]);
 
 	if (!isAuthenticated) {
@@ -43,9 +41,7 @@ export default function BookingConfirmation() {
 				تفاصيل <em>طلبك</em>
 			</h1>
 
-			{loading ? (
-				<p>جارٍ تحميل تفاصيل الحجز…</p>
-			) : error ? (
+			{error ? (
 				<div className="alert alert-warning">{error}</div>
 			) : booking ? (
 				<>

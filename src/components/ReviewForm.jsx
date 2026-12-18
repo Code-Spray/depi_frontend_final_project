@@ -7,7 +7,6 @@ export default function ReviewForm({ tripId, onCreated }) {
 	const { isAuthenticated, user } = useAuth();
 	const [rating, setRating] = useState(5);
 	const [comment, setComment] = useState("");
-	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
 	const [success, setSuccess] = useState("");
 
@@ -17,7 +16,6 @@ export default function ReviewForm({ tripId, onCreated }) {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		setBusy(true);
 		setError("");
 		setSuccess("");
 
@@ -33,8 +31,6 @@ export default function ReviewForm({ tripId, onCreated }) {
 			onCreated();
 		} catch (err) {
 			setError(err.message);
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -77,8 +73,8 @@ export default function ReviewForm({ tripId, onCreated }) {
 				</div>
 			</div>
 
-			<button className="btn btn-outline-dark rounded-pill" disabled={busy}>
-				{busy ? "جارٍ الإرسال…" : "إرسال التقييم"}
+			<button className="btn btn-outline-dark rounded-pill">
+				إرسال التقييم
 			</button>
 		</form>
 	);

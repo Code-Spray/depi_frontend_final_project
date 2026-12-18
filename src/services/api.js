@@ -1,6 +1,4 @@
-const base = (import.meta.env.VITE_API_BASE_URL || "")
-	.trim()
-	.replace(/\/$/, "");
+const base = import.meta.env.VITE_API_BASE_URL || "";
 
 export async function request(path, { method = "GET", body, auth = false } = {}) {
 	if (!base) {
@@ -27,24 +25,7 @@ export async function request(path, { method = "GET", body, auth = false } = {})
 		);
 	}
 
-	const raw = await response.text();
-	let payload = {};
-	if (raw) {
-		try {
-			payload = JSON.parse(raw);
-		} catch {
-			payload = { message: raw.slice(0, 240) };
-		}
-	}
-
-	if (
-		typeof payload?.message === "string" &&
-		/<!doctype html|<html/i.test(payload.message)
-	) {
-		throw new Error(
-			`عنوان الـ API غير صحيح؛ أعاد الخادم صفحة HTML بدلاً من JSON (${base}${path}).`,
-		);
-	}
+	const payload = await response.json().catch(() => ({}));
 
 	if (!response.ok || payload?.status === "fail") {
 		if (response.status === 401 && auth) {

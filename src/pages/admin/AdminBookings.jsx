@@ -13,7 +13,6 @@ const STATUS_LABELS = {
 
 export default function AdminBookings() {
 	const [bookings, setBookings] = useState([]);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 	const [notice, setNotice] = useState("");
 
@@ -23,7 +22,6 @@ export default function AdminBookings() {
 	const [totalPages, setTotalPages] = useState(1);
 
 	const loadBookings = async (currentPage, currentStatus) => {
-		setLoading(true);
 		setError("");
 		try {
 			const res = await bookingsService.adminList({
@@ -36,8 +34,6 @@ export default function AdminBookings() {
 			setTotalPages(res.meta?.totalPages || 1);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل الحجوزات");
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -115,84 +111,80 @@ export default function AdminBookings() {
 				</select>
 			</div>
 
-			{loading ? (
-				<p className="py-4">جارٍ تحميل الحجوزات…</p>
-			) : (
-				<div className="table-responsive mt-3">
-					<table className="table align-middle">
-						<thead>
-							<tr>
-								<th>رقم الحجز</th>
-								<th>الاسم</th>
-								<th>البريد</th>
-								<th>الهاتف</th>
-								<th>الرحلة</th>
-								<th>المسافرون</th>
-								<th>تاريخ السفر</th>
-								<th>الحالة</th>
-								<th>الإجراءات</th>
-							</tr>
-						</thead>
-						<tbody>
-							{filteredBookings.map((item) => {
-								const id = item.id || item._id;
-								const name = item.full_name || item.fullName || "—";
-								const tripTitle = item.trip_title || item.trip?.title || "—";
-								const travelers = item.travelers ?? item.travelersCount ?? "—";
-								const date = item.preferred_date || item.travelDate || "—";
+			<div className="table-responsive mt-3">
+				<table className="table align-middle">
+					<thead>
+						<tr>
+							<th>رقم الحجز</th>
+							<th>الاسم</th>
+							<th>البريد</th>
+							<th>الهاتف</th>
+							<th>الرحلة</th>
+							<th>المسافرون</th>
+							<th>تاريخ السفر</th>
+							<th>الحالة</th>
+							<th>الإجراءات</th>
+						</tr>
+					</thead>
+					<tbody>
+						{filteredBookings.map((item) => {
+							const id = item.id || item._id;
+							const name = item.full_name || item.fullName || "—";
+							const tripTitle = item.trip_title || item.trip?.title || "—";
+							const travelers = item.travelers ?? item.travelersCount ?? "—";
+							const date = item.preferred_date || item.travelDate || "—";
 
-								return (
-									<tr key={id}>
-										<td>
-											<Link
-												to={`/admin/bookings/${id}`}
-												className="btn btn-link p-0"
-											>
-												#{id}
-											</Link>
-										</td>
-										<td>{name}</td>
-										<td>{item.email || "—"}</td>
-										<td>{item.phone || "—"}</td>
-										<td>{tripTitle}</td>
-										<td>{travelers}</td>
-										<td>{date}</td>
-										<td>
-											<select
-												className="form-select form-select-sm"
-												value={item.status || "New"}
-												onChange={(e) =>
-													handleStatusChange(id, e.target.value)
-												}
-											>
-												{STATUS_OPTIONS.map((status) => (
-													<option key={status} value={status}>
-														{STATUS_LABELS[status]}
-													</option>
-												))}
-											</select>
-										</td>
-										<td>
-											<Link
-												to={`/admin/bookings/${id}`}
-												className="btn btn-sm btn-outline-secondary"
-											>
-												التفاصيل
-											</Link>
-										</td>
-									</tr>
-								);
-							})}
-						</tbody>
-					</table>
+							return (
+								<tr key={id}>
+									<td>
+										<Link
+											to={`/admin/bookings/${id}`}
+											className="btn btn-link p-0"
+										>
+											#{id}
+										</Link>
+									</td>
+									<td>{name}</td>
+									<td>{item.email || "—"}</td>
+									<td>{item.phone || "—"}</td>
+									<td>{tripTitle}</td>
+									<td>{travelers}</td>
+									<td>{date}</td>
+									<td>
+										<select
+											className="form-select form-select-sm"
+											value={item.status || "New"}
+											onChange={(e) =>
+												handleStatusChange(id, e.target.value)
+											}
+										>
+											{STATUS_OPTIONS.map((status) => (
+												<option key={status} value={status}>
+													{STATUS_LABELS[status]}
+												</option>
+											))}
+										</select>
+									</td>
+									<td>
+										<Link
+											to={`/admin/bookings/${id}`}
+											className="btn btn-sm btn-outline-secondary"
+										>
+											التفاصيل
+										</Link>
+									</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
 
-					{filteredBookings.length === 0 && (
-						<div className="empty-state">لا توجد حجوزات مطابقة.</div>
-					)}
-				</div>
-			)}
+				{filteredBookings.length === 0 && (
+					<div className="empty-state">لا توجد حجوزات مطابقة.</div>
+				)}
+			</div>
 
-			{!loading && totalPages > 1 && (
+			{totalPages > 1 && (
 				<div className="d-flex justify-content-center gap-2 mt-3">
 					{Array.from({ length: totalPages }, (_, i) => (
 						<button

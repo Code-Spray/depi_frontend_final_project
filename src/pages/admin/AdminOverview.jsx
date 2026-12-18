@@ -21,11 +21,9 @@ export default function AdminOverview() {
 		hotels: "—",
 		reviews: "—",
 	});
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 
 	const loadStats = async () => {
-		setLoading(true);
 		setError("");
 		try {
 			const [bookingsRes, tripsRes, hotelsRes, reviewsRes] = await Promise.all([
@@ -43,8 +41,6 @@ export default function AdminOverview() {
 			});
 		} catch (err) {
 			setError(err.message || "تعذر تحميل إحصائيات لوحة التحكم");
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -72,36 +68,32 @@ export default function AdminOverview() {
 				</div>
 			)}
 
-			{loading ? (
-				<p className="py-4">جارٍ تحميل الإحصائيات…</p>
-			) : (
-				<div className="row g-3 mt-2">
-					<div className="col-6 col-lg-3">
-						<Link className="admin-stat" to="/admin/bookings">
-							<span>الحجوزات</span>
-							<strong>{stats.bookings}</strong>
-						</Link>
-					</div>
-					<div className="col-6 col-lg-3">
-						<Link className="admin-stat" to="/admin/trips">
-							<span>الرحلات</span>
-							<strong>{stats.trips}</strong>
-						</Link>
-					</div>
-					<div className="col-6 col-lg-3">
-						<Link className="admin-stat" to="/admin/hotels">
-							<span>الفنادق</span>
-							<strong>{stats.hotels}</strong>
-						</Link>
-					</div>
-					<div className="col-6 col-lg-3">
-						<Link className="admin-stat" to="/admin/reviews">
-							<span>التقييمات</span>
-							<strong>{stats.reviews}</strong>
-						</Link>
-					</div>
+			<div className="row g-3 mt-2">
+				<div className="col-6 col-lg-3">
+					<Link className="admin-stat" to="/admin/bookings">
+						<span>الحجوزات</span>
+						<strong>{stats.bookings}</strong>
+					</Link>
 				</div>
-			)}
+				<div className="col-6 col-lg-3">
+					<Link className="admin-stat" to="/admin/trips">
+						<span>الرحلات</span>
+						<strong>{stats.trips}</strong>
+					</Link>
+				</div>
+				<div className="col-6 col-lg-3">
+					<Link className="admin-stat" to="/admin/hotels">
+						<span>الفنادق</span>
+						<strong>{stats.hotels}</strong>
+					</Link>
+				</div>
+				<div className="col-6 col-lg-3">
+					<Link className="admin-stat" to="/admin/reviews">
+						<span>التقييمات</span>
+						<strong>{stats.reviews}</strong>
+					</Link>
+				</div>
+			</div>
 
 			<div className="row g-3 mt-4">
 				<div className="col-md-6">

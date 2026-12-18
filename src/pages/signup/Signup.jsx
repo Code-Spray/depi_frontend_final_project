@@ -13,11 +13,9 @@ export default function Signup() {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [error, setError] = useState("");
-	const [busy, setBusy] = useState(false);
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		setBusy(true);
 		setError("");
 
 		try {
@@ -30,8 +28,6 @@ export default function Signup() {
 			navigate(destination);
 		} catch (err) {
 			setError(err.message);
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -89,8 +85,8 @@ export default function Signup() {
 					/>
 				</label>
 
-				<button className="btn btn-primary rounded-pill w-100" disabled={busy}>
-					{busy ? "جارٍ المعالجة…" : "إنشاء الحساب"}
+				<button className="btn btn-primary rounded-pill w-100">
+					إنشاء الحساب
 				</button>
 
 				<div className="text-center mt-3">

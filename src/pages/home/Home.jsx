@@ -45,11 +45,9 @@ const travelerReviews = [
 
 export default function Home() {
 	const [trips, setTrips] = useState([]);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 
 	const loadTrips = () => {
-		setLoading(true);
 		setError("");
 
 		tripsService
@@ -62,9 +60,6 @@ export default function Home() {
 			})
 			.catch((err) => {
 				setError(err.message);
-			})
-			.finally(() => {
-				setLoading(false);
 			});
 	};
 
@@ -135,15 +130,7 @@ export default function Home() {
 					</Link>
 				</div>
 
-				{loading ? (
-					<div className="row g-4">
-						{[1, 2, 3].map((i) => (
-							<div className="col-md-6 col-lg-4" key={i}>
-								<div className="skeleton" />
-							</div>
-						))}
-					</div>
-				) : error ? (
+				{error ? (
 					<div className="alert alert-warning">
 						{error}
 						<button onClick={loadTrips} className="btn btn-sm btn-dark ms-3">

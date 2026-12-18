@@ -3,7 +3,6 @@ import { adminService } from "../../services/admin";
 
 export default function AdminReviews() {
 	const [reviews, setReviews] = useState([]);
-	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState("");
 	const [notice, setNotice] = useState("");
 
@@ -13,7 +12,6 @@ export default function AdminReviews() {
 	const [totalPages, setTotalPages] = useState(1);
 
 	const loadReviews = async (currentPage, currentFilter) => {
-		setLoading(true);
 		setError("");
 		try {
 			const res = await adminService.reviews({
@@ -26,8 +24,6 @@ export default function AdminReviews() {
 			setTotalPages(res.meta?.totalPages || 1);
 		} catch (err) {
 			setError(err.message || "تعذر تحميل التقييمات");
-		} finally {
-			setLoading(false);
 		}
 	};
 
@@ -114,85 +110,81 @@ export default function AdminReviews() {
 				</select>
 			</div>
 
-			{loading ? (
-				<p className="py-4">جارٍ تحميل التقييمات…</p>
-			) : (
-				<div className="table-responsive mt-3">
-					<table className="table align-middle">
-						<thead>
-							<tr>
-								<th>المقيّم</th>
-								<th>الرحلة</th>
-								<th>التقييم</th>
-								<th>التعليق</th>
-								<th>الظهور</th>
-								<th>الإجراءات</th>
-							</tr>
-						</thead>
-						<tbody>
-							{filteredReviews.map((review) => {
-								const id = review.id || review._id;
-								const isVisible =
-									(review.isVisible ?? review.is_visible) !== false;
-								const reviewer =
-									review.reviewer_name ||
-									review.userName ||
-									review.fullName ||
-									"—";
-								const tripTitle =
-									review.trip_title ||
-									review.trip?.title ||
-									review.trip_id ||
-									"—";
+			<div className="table-responsive mt-3">
+				<table className="table align-middle">
+					<thead>
+						<tr>
+							<th>المقيّم</th>
+							<th>الرحلة</th>
+							<th>التقييم</th>
+							<th>التعليق</th>
+							<th>الظهور</th>
+							<th>الإجراءات</th>
+						</tr>
+					</thead>
+					<tbody>
+						{filteredReviews.map((review) => {
+							const id = review.id || review._id;
+							const isVisible =
+								(review.isVisible ?? review.is_visible) !== false;
+							const reviewer =
+								review.reviewer_name ||
+								review.userName ||
+								review.fullName ||
+								"—";
+							const tripTitle =
+								review.trip_title ||
+								review.trip?.title ||
+								review.trip_id ||
+								"—";
 
-								return (
-									<tr key={id}>
-										<td>{reviewer}</td>
-										<td>{tripTitle}</td>
-										<td>{review.rating ? `${review.rating} ★` : "—"}</td>
-										<td className="review-comment">{review.comment || "—"}</td>
-										<td>
-											<span
-												className={`badge ${
-													isVisible
-														? "bg-success-subtle text-success-emphasis"
-														: "bg-secondary-subtle text-dark"
-												}`}
+							return (
+								<tr key={id}>
+									<td>{reviewer}</td>
+									<td>{tripTitle}</td>
+									<td>{review.rating ? `${review.rating} ★` : "—"}</td>
+									<td className="review-comment">{review.comment || "—"}</td>
+									<td>
+										<span
+											className={`badge ${
+												isVisible
+													? "bg-success-subtle text-success-emphasis"
+													: "bg-secondary-subtle text-dark"
+											}`}
+										>
+											{isVisible ? "ظاهر" : "مخفي"}
+										</span>
+									</td>
+									<td>
+										<div className="d-flex gap-1 text-nowrap">
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-secondary"
+												onClick={() => handleToggleVisibility(review)}
 											>
-												{isVisible ? "ظاهر" : "مخفي"}
-											</span>
-										</td>
-										<td>
-											<div className="d-flex gap-1 text-nowrap">
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-secondary"
-													onClick={() => handleToggleVisibility(review)}
-												>
-													{isVisible ? "إخفاء" : "إظهار"}
-												</button>
-												<button
-													type="button"
-													className="btn btn-sm btn-outline-danger"
-													onClick={() => handleDelete(id)}
-												>
-													حذف
-												</button>
-											</div>
-										</td>
-									</tr>
-								);
-							})}
-						</tbody>
-					</table>
+												{isVisible ? "إخفاء" : "إظهار"}
+											</button>
+											<button
+												type="button"
+												className="btn btn-sm btn-outline-danger"
+												onClick={() => handleDelete(id)}
+											>
+												حذف
+											</button>
+										</div>
+									</td>
+								</tr>
+							);
+						})}
+					</tbody>
+				</table>
 
-					{filteredReviews.length === 0 && (
-						<div className="empty-state">لا توجد تقييمات مطابقة.</div>
-					)}
-				</div>
-			)}
+				{filteredReviews.length === 0 && (
+					<div className="empty-state">لا توجد تقييمات مطابقة.</div>
+				)}
+			</div>
 
-			{!loading && totalPages > 1 && (
+			{totalPages > 1 && (
 				<div className="d-flex justify-content-center gap-2 mt-3">
 					{Array.from({ length: totalPages }, (_, i) => (
 						<button

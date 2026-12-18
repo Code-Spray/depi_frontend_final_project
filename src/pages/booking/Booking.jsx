@@ -22,7 +22,6 @@ export default function Booking() {
 	const { isAuthenticated } = useAuth();
 	const navigate = useNavigate();
 
-	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
 	const [formData, setFormData] = useState({
 		fullName: "",
@@ -41,7 +40,6 @@ export default function Booking() {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-		setBusy(true);
 		setError("");
 
 		try {
@@ -50,8 +48,6 @@ export default function Booking() {
 			navigate(`/booking-confirmation/${bookingId}`);
 		} catch (err) {
 			setError(err.message);
-		} finally {
-			setBusy(false);
 		}
 	};
 
@@ -92,8 +88,8 @@ export default function Booking() {
 					/>
 				</label>
 
-				<button className="btn btn-primary rounded-pill w-100" disabled={busy}>
-					{busy ? "جارٍ الإرسال…" : "تأكيد طلب الحجز"}
+				<button className="btn btn-primary rounded-pill w-100">
+					تأكيد طلب الحجز
 				</button>
 			</form>
 		</main>
