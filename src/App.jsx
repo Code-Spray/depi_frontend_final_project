@@ -1,7 +1,8 @@
 import React from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ChatButton from "./components/ChatButton";
 import { useAuth } from "./context/AuthContext";
 
 import Home from "./pages/home/Home";
@@ -17,10 +18,13 @@ import Gallery from "./pages/gallery/Gallery";
 import Contact from "./pages/contact/Contact";
 import Faq from "./pages/faq/Faq";
 import Admin from "./pages/admin/Admin";
+import Chat from "./pages/chat/Chat";
 import NotFound from "./pages/not-found/NotFound";
 
 export default function App() {
 	const { isAdmin } = useAuth();
+	const { pathname } = useLocation();
+	const isChatPage = pathname === "/chat";
 
 	return (
 		<>
@@ -43,6 +47,7 @@ export default function App() {
 				<Route path="/faq" element={<Faq />} />
 				<Route path="/login" element={<Login />} />
 				<Route path="/signup" element={<Signup />} />
+				<Route path="/chat" element={<Chat />} />
 				<Route
 					path="/admin/*"
 					element={isAdmin ? <Admin /> : <Navigate to="/login" replace />}
@@ -50,7 +55,8 @@ export default function App() {
 				<Route path="*" element={<NotFound />} />
 			</Routes>
 
-			<Footer />
+			{!isChatPage && <Footer />}
+			<ChatButton />
 		</>
 	);
 }
